@@ -4696,7 +4696,7 @@
       "kind": "StringLiteral",
       "offset": 108,
       "length": 7,
-      "value": "\"2.0.1\""
+      "value": "\"2.0.8\""
     },
     {
       "filePath": "\/Users\/runner\/work\/1\/s\/iOS\/HopprSDK\/Sources\/Internal\/HopprInternal.swift",

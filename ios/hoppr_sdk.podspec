@@ -5,7 +5,7 @@
 Pod::Spec.new do |s|
   s.name             = 'hoppr_sdk'
   # Version set by the publish pipeline, same as the Flutter SDK and HopprSDK versions
-  s.version          = '2.0.1'
+  s.version          = '2.0.8'
   s.summary          = 'Hoppr SDK for Flutter (iOS).'
   s.description      = 'Flutter plugin wrapping the native Hoppr iOS SDK (HopprSDK.xcframework).'
   s.homepage         = 'https://hopprtv.com'

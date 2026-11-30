@@ -3,7 +3,7 @@ description: "Hoppr SDK for Flutter: Android, Android TV, iPhone and iPad. Wraps
 # Overridden by the publish pipeline (pipelines/publish-pipeline.yml, PublishFlutterSDK),
 # together with the native SDK versions in android/build.gradle, ios/hoppr_sdk.podspec and
 # ios/hoppr_sdk/Package.swift.
-version: 2.0.1
+version: 2.0.8
 publish_to: none
 homepage: https://hopprtv.com
 

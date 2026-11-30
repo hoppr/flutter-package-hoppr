@@ -38,7 +38,8 @@ class Hoppr {
 
   /// Initializes the SDK.
   ///
-  /// - [appKey]: app key provided by Hoppr.
+  /// - [androidAppKey], [iosAppKey]: app keys provided by Hoppr, one per
+  ///   platform. The one of the running platform is used.
   /// - [userId]: optional host user identifier.
   /// - [metadata]: extra values sent with the device info (strings, numbers,
   ///   booleans, lists and maps of those).
@@ -46,7 +47,8 @@ class Hoppr {
   ///
   /// A second call is ignored by the native SDK.
   Future<void> initialize({
-    required String appKey,
+    required String androidAppKey,
+    required String iosAppKey,
     String? userId,
     Map<String, dynamic> metadata = const {},
     HostActionHandler? onHostAction,
@@ -54,7 +56,9 @@ class Hoppr {
     _onHostAction = onHostAction;
     _channel.setMethodCallHandler(_handleNativeCall);
     await _invoke<void>('initialize', {
-      'appKey': appKey,
+      'appKey': defaultTargetPlatform == TargetPlatform.iOS
+          ? iosAppKey
+          : androidAppKey,
       'userId': userId,
       'metadataJson': _encode(metadata),
     });
