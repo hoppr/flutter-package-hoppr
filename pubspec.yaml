@@ -1,0 +1,32 @@
+name: hoppr_sdk
+description: "Hoppr SDK for Flutter: Android, Android TV, iPhone and iPad. Wraps the native Hoppr Android and iOS SDKs."
+# Overridden by the publish pipeline (pipelines/publish-pipeline.yml, PublishFlutterSDK),
+# together with the native SDK versions in android/build.gradle, ios/hoppr_sdk.podspec and
+# ios/hoppr_sdk/Package.swift.
+version: 2.0.1
+publish_to: none
+homepage: https://hopprtv.com
+
+environment:
+  # Built-in Kotlin (AGP 9) plugins need Flutter 3.44+; the Hoppr Android SDK needs AGP 9.1+
+  sdk: ^3.12.0
+  flutter: ">=3.44.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  material_ui: ^1.11.1
+
+flutter:
+  plugin:
+    platforms:
+      android:
+        package: com.hoppr.hoppr_sdk
+        pluginClass: HopprSdkPlugin
+      ios:
+        pluginClass: HopprSdkPlugin

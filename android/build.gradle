@@ -1,0 +1,77 @@
+group = "com.hoppr.hoppr_sdk"
+version = "1.0"
+
+// Maven repository of com.hoppr:hoppr-android: HOPPR_MAVEN_URL from the app's
+// android/gradle.properties, else the repository of the release (set by the publish pipeline,
+// dev or prod Artifact Registry).
+def hopprDefaultMavenUrl = "https://us-central1-maven.pkg.dev/hoppr-androidtv-dev/maven-repo"
+def hopprMavenUrl = rootProject.findProperty("HOPPR_MAVEN_URL") ?: hopprDefaultMavenUrl
+
+buildscript {
+    ext.kotlin_version = "2.4.20"
+    repositories {
+        google()
+        mavenCentral()
+    }
+
+    dependencies {
+        classpath("com.android.tools.build:gradle:9.3.1")
+        classpath("org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version")
+    }
+}
+
+// The app resolves the plugin dependencies with its own repositories: add the Hoppr repository
+// to every project so integrators don't have to. Projects that declare repositories in
+// settings.gradle only (RepositoriesMode.FAIL_ON_PROJECT_REPOS) must add it there themselves.
+rootProject.allprojects {
+    repositories {
+        // Local development: ./gradlew app:hopprandroid:publishToMavenLocal in Android/
+        mavenLocal {
+            content { includeGroup("com.hoppr") }
+        }
+        maven {
+            url hopprMavenUrl
+            content { includeGroupByRegex("com\\.hoppr.*") }
+        }
+    }
+}
+
+repositories {
+    google()
+    mavenCentral()
+}
+
+apply plugin: "com.android.library"
+// Kotlin is compiled by AGP 9 (built-in Kotlin). Apps with android.builtInKotlin=false get KGP
+// applied to plugins by the Flutter Gradle plugin (Flutter 3.44+).
+
+android {
+    namespace = "com.hoppr.hoppr_sdk"
+
+    compileSdk = 37
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+
+    sourceSets {
+        main.java.srcDirs += "src/main/kotlin"
+    }
+
+    defaultConfig {
+        // Hoppr Android SDK minimum
+        minSdk = 24
+    }
+}
+
+kotlin {
+    compilerOptions {
+        jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17
+    }
+}
+
+dependencies {
+    // Version set by the publish pipeline, same as the Flutter SDK version
+    implementation "com.hoppr:hoppr-android:2.0.1"
+}

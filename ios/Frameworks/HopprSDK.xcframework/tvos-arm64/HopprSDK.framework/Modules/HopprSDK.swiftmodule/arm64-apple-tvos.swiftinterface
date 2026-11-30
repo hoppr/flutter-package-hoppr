@@ -1,0 +1,141 @@
+// swift-interface-format-version: 1.0
+// swift-compiler-version: Apple Swift version 6.2.4 effective-5.10 (swiftlang-6.2.4.1.4 clang-1700.6.4.2)
+// swift-module-flags: -target arm64-apple-tvos15.0 -enable-objc-interop -enable-library-evolution -swift-version 5 -enforce-exclusivity=checked -O -enable-experimental-feature DebugDescriptionMacro -enable-bare-slash-regex -module-name HopprSDK
+// swift-module-flags-ignorable:  -formal-cxx-interoperability-mode=off -interface-compiler-version 6.2.4
+import AVFoundation
+import AdSupport
+import AppTrackingTransparency
+import CommonCrypto
+import CryptoKit
+import Foundation
+import ObjectiveC
+import SQLite3
+import Swift
+import SwiftUI
+import SystemConfiguration
+import UIKit
+import _Concurrency
+import _StringProcessing
+import _SwiftConcurrencyShims
+import os
+public struct HopprNativeAd : Swift.Equatable, Swift.Sendable {
+  public let imageUrl: Foundation.URL
+  public let width: Swift.Int?
+  public let height: Swift.Int?
+  public let clickUrl: Swift.String?
+  public let impressionTrackers: [Swift.String]
+  public let clickTrackers: [Swift.String]
+  public static func == (a: HopprSDK.HopprNativeAd, b: HopprSDK.HopprNativeAd) -> Swift.Bool
+}
+@_hasMissingDesignatedInitializers final public class Hoppr : @unchecked Swift.Sendable {
+  public static let shared: HopprSDK.Hoppr
+  public static var version: Swift.String {
+    get
+  }
+  #if compiler(>=5.3) && $NonescapableTypes
+  final public func initialize(appKey: Swift.String, userId: Swift.String? = nil, metadata: [Swift.String : Any] = [:], onHostAction: HopprSDK.HostActionHandler? = nil)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  final public func initialize(appKey: Swift.String, userId: Swift.String? = nil, metadataJson: Swift.String, onHostAction: HopprSDK.HostActionHandler? = nil)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  final public func trigger(_ triggerName: Swift.String, params: [Swift.String : Any] = [:], completion: (@Sendable () -> Swift.Void)? = nil)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  final public func trigger(_ triggerName: Swift.String, paramsJson: Swift.String, completion: (@Sendable () -> Swift.Void)? = nil)
+  #endif
+  final public func trigger(_ triggerName: Swift.String, params: [Swift.String : Any] = [:]) async
+  final public func loadAdvert(_ adUnit: Swift.String, completion: @escaping @Sendable (HopprSDK.AdvertLoadResult) -> Swift.Void)
+  final public func loadAdvert(_ adUnit: Swift.String) async -> HopprSDK.AdvertLoadResult
+  final public func showAdvert(_ adUnit: Swift.String, completion: @escaping @Sendable (HopprSDK.AdvertShowResult) -> Swift.Void)
+  final public func showAdvert(_ adUnit: Swift.String) async -> HopprSDK.AdvertShowResult
+  @_Concurrency.MainActor final public func queryAdvert(_ adUnit: Swift.String) -> HopprSDK.AdvertState
+  final public func requestVideoAd(_ adUnit: Swift.String, completion: @escaping @Sendable (HopprSDK.VideoResult) -> Swift.Void)
+  final public func requestVideoAd(_ adUnit: Swift.String) async -> HopprSDK.VideoResult
+  final public func requestVideoTag(_ adUnit: Swift.String, completion: @escaping @Sendable (HopprSDK.VideoResult) -> Swift.Void)
+  final public func requestVideoTag(_ adUnit: Swift.String) async -> HopprSDK.VideoResult
+  final public func requestBannerAd(_ adUnit: Swift.String, completion: @escaping @Sendable (HopprSDK.BannerAdResult) -> Swift.Void)
+  final public func requestBannerAd(_ adUnit: Swift.String) async -> HopprSDK.BannerAdResult
+  final public func setLoggingEnabled(_ enabled: Swift.Bool)
+  final public var isLoggingEnabled: Swift.Bool {
+    get
+  }
+  @objc deinit
+}
+@frozen public enum AdvertType : Swift.String, Swift.Sendable, Swift.Equatable {
+  case video
+  case interstitial
+  #if compiler(>=5.3) && $NonescapableTypes
+  public init?(rawValue: Swift.String)
+  #endif
+  public typealias RawValue = Swift.String
+  public var rawValue: Swift.String {
+    get
+  }
+}
+@frozen public enum AdvertState : Swift.String, Swift.Sendable, Swift.Equatable {
+  case none
+  case loading
+  case loaded
+  case showing
+  #if compiler(>=5.3) && $NonescapableTypes
+  public init?(rawValue: Swift.String)
+  #endif
+  public typealias RawValue = Swift.String
+  public var rawValue: Swift.String {
+    get
+  }
+}
+@frozen public enum AdvertLoadResult : Swift.Sendable, Swift.Equatable {
+  case success(adUnit: Swift.String, type: HopprSDK.AdvertType)
+  case error(message: Swift.String)
+  public static func == (a: HopprSDK.AdvertLoadResult, b: HopprSDK.AdvertLoadResult) -> Swift.Bool
+}
+@frozen public enum AdvertShowResult : Swift.Sendable, Swift.Equatable {
+  case terminated(adUnit: Swift.String, type: HopprSDK.AdvertType)
+  case error(message: Swift.String)
+  public static func == (a: HopprSDK.AdvertShowResult, b: HopprSDK.AdvertShowResult) -> Swift.Bool
+}
+@frozen public enum VideoResult : Swift.Sendable, Swift.Equatable {
+  case success(content: Swift.String)
+  case error(message: Swift.String)
+  public static func == (a: HopprSDK.VideoResult, b: HopprSDK.VideoResult) -> Swift.Bool
+}
+public struct BannerAdData : Swift.Sendable, Swift.Equatable {
+  public let content: Swift.String
+  public let width: Swift.Int
+  public let height: Swift.Int
+  public let baseUrl: Swift.String
+  public let nativeAd: HopprSDK.HopprNativeAd?
+  #if compiler(>=5.3) && $NonescapableTypes
+  public init(content: Swift.String, width: Swift.Int, height: Swift.Int, baseUrl: Swift.String, nativeAd: HopprSDK.HopprNativeAd? = nil)
+  #endif
+  public static func == (a: HopprSDK.BannerAdData, b: HopprSDK.BannerAdData) -> Swift.Bool
+}
+@frozen public enum BannerAdResult : Swift.Sendable, Swift.Equatable {
+  case success(HopprSDK.BannerAdData)
+  case error(message: Swift.String)
+  public static func == (a: HopprSDK.BannerAdResult, b: HopprSDK.BannerAdResult) -> Swift.Bool
+}
+public enum HopprTrigger {
+  public static let onScreenEnter: Swift.String
+  public static let onScreenExit: Swift.String
+  public static let onElementClicked: Swift.String
+}
+public enum HopprParameter {
+  public static let screenName: Swift.String
+  public static let buttonId: Swift.String
+}
+public typealias HostActionHandler = @_Concurrency.MainActor (_ actionType: Swift.String, _ data: [Swift.String : Any]) -> [Swift.String : Any]?
+extension SwiftUICore.View {
+  @_Concurrency.MainActor @preconcurrency public func hopprTrigger(_ triggerName: Swift.String, params: [Swift.String : Any] = [:]) -> some SwiftUICore.View
+  
+  @_Concurrency.MainActor @preconcurrency public func hopprScreen(_ screenName: Swift.String, params: [Swift.String : Any] = [:]) -> some SwiftUICore.View
+  
+}
+extension HopprSDK.AdvertType : Swift.Hashable {}
+extension HopprSDK.AdvertType : Swift.RawRepresentable {}
+extension HopprSDK.AdvertType : Swift.BitwiseCopyable {}
+extension HopprSDK.AdvertState : Swift.Hashable {}
+extension HopprSDK.AdvertState : Swift.RawRepresentable {}
+extension HopprSDK.AdvertState : Swift.BitwiseCopyable {}

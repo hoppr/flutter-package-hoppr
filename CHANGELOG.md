@@ -1,0 +1,10 @@
+# Changelog
+
+## 2.0.1
+
+- First release: Android (phones, Android TV) and iOS plugin over `com.hoppr:hoppr-android` 2.0.1
+  and `HopprSDK` 2.0.1.
+- `initialize`, `trigger`, host actions, `HopprRouteObserver`, `HopprScreen`.
+- Manual ads: `loadAdvert`, `showAdvert`, `getAdvertState`, `requestVideoAd`, `requestVideoTag`,
+  `requestBannerAd`.
+- Flutter 3.44+ / Dart 3.12+, built-in Kotlin on Android, Swift Package Manager and CocoaPods on iOS.
