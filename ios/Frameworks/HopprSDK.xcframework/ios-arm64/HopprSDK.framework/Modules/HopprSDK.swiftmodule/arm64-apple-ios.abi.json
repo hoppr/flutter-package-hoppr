@@ -4267,35 +4267,42 @@
     {
       "filePath": "\/Users\/runner\/work\/1\/s\/iOS\/HopprSDK\/Sources\/Advert\/WebView\/WebAdvertView.swift",
       "kind": "Array",
-      "offset": 6830,
+      "offset": 7038,
       "length": 2,
       "value": "[]"
     },
     {
       "filePath": "\/Users\/runner\/work\/1\/s\/iOS\/HopprSDK\/Sources\/Advert\/WebView\/WebAdvertView.swift",
       "kind": "Array",
-      "offset": 7091,
+      "offset": 7299,
       "length": 2,
       "value": "[]"
     },
     {
       "filePath": "\/Users\/runner\/work\/1\/s\/iOS\/HopprSDK\/Sources\/Advert\/WebView\/WebAdvertView.swift",
       "kind": "BooleanLiteral",
-      "offset": 7124,
+      "offset": 7332,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Users\/runner\/work\/1\/s\/iOS\/HopprSDK\/Sources\/Advert\/WebView\/WebAdvertView.swift",
       "kind": "BooleanLiteral",
-      "offset": 10201,
+      "offset": 10754,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Users\/runner\/work\/1\/s\/iOS\/HopprSDK\/Sources\/Advert\/WebView\/WebAdvertView.swift",
+      "kind": "Array",
+      "offset": 17558,
+      "length": 39,
+      "value": "[\"about\", \"javascript\", \"data\", \"blob\"]"
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/1\/s\/iOS\/HopprSDK\/Sources\/Advert\/WebView\/WebAdvertView.swift",
       "kind": "StringLiteral",
-      "offset": 15500,
+      "offset": 18597,
       "length": 12,
       "value": "\"AdvertView\""
     },
@@ -4766,7 +4773,7 @@
       "kind": "StringLiteral",
       "offset": 108,
       "length": 7,
-      "value": "\"2.0.1\""
+      "value": "\"2.0.9\""
     },
     {
       "filePath": "\/Users\/runner\/work\/1\/s\/iOS\/HopprSDK\/Sources\/Internal\/HopprInternal.swift",
