@@ -643,6 +643,20 @@
       },
       {
         "kind": "Import",
+        "name": "UIKit",
+        "printedName": "UIKit",
+        "declKind": "Import",
+        "moduleName": "HopprSDK"
+      },
+      {
+        "kind": "Import",
+        "name": "Foundation",
+        "printedName": "Foundation",
+        "declKind": "Import",
+        "moduleName": "HopprSDK"
+      },
+      {
+        "kind": "Import",
         "name": "Foundation",
         "printedName": "Foundation",
         "declKind": "Import",
@@ -4554,14 +4568,28 @@
     {
       "filePath": "\/Users\/runner\/work\/1\/s\/iOS\/HopprSDK\/Sources\/Debugger\/DebuggerController.swift",
       "kind": "StringLiteral",
-      "offset": 5316,
+      "offset": 5504,
       "length": 2,
       "value": "\"\""
     },
     {
       "filePath": "\/Users\/runner\/work\/1\/s\/iOS\/HopprSDK\/Sources\/Debugger\/DebuggerController.swift",
+      "kind": "IntegerLiteral",
+      "offset": 5538,
+      "length": 1,
+      "value": "0"
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/1\/s\/iOS\/HopprSDK\/Sources\/Debugger\/DebuggerController.swift",
+      "kind": "Array",
+      "offset": 5623,
+      "length": 10,
+      "value": "[2, 5, 10]"
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/1\/s\/iOS\/HopprSDK\/Sources\/Debugger\/DebuggerController.swift",
       "kind": "StringLiteral",
-      "offset": 11371,
+      "offset": 13266,
       "length": 20,
       "value": "\"DebuggerController\""
     },
@@ -4596,28 +4624,35 @@
     {
       "filePath": "\/Users\/runner\/work\/1\/s\/iOS\/HopprSDK\/Sources\/Event\/EventManager.swift",
       "kind": "StringLiteral",
-      "offset": 11647,
+      "offset": 12047,
       "length": 14,
       "value": "\"EventManager\""
     },
     {
       "filePath": "\/Users\/runner\/work\/1\/s\/iOS\/HopprSDK\/Sources\/Event\/EventProducers.swift",
+      "kind": "Array",
+      "offset": 1305,
+      "length": 2,
+      "value": "[]"
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/1\/s\/iOS\/HopprSDK\/Sources\/Event\/EventProducers.swift",
       "kind": "StringLiteral",
-      "offset": 2281,
+      "offset": 3965,
       "length": 22,
       "value": "\"EventProducerManager\""
     },
     {
       "filePath": "\/Users\/runner\/work\/1\/s\/iOS\/HopprSDK\/Sources\/Event\/EventProducers.swift",
       "kind": "Array",
-      "offset": 2700,
+      "offset": 4384,
       "length": 2,
       "value": "[]"
     },
     {
       "filePath": "\/Users\/runner\/work\/1\/s\/iOS\/HopprSDK\/Sources\/Event\/EventProducers.swift",
       "kind": "BooleanLiteral",
-      "offset": 5831,
+      "offset": 7950,
       "length": 5,
       "value": "false"
     },
@@ -4631,37 +4666,44 @@
     {
       "filePath": "\/Users\/runner\/work\/1\/s\/iOS\/HopprSDK\/Sources\/Internal\/ActionLayer.swift",
       "kind": "FloatLiteral",
-      "offset": 9461,
+      "offset": 9518,
       "length": 3,
       "value": "3.5"
     },
     {
       "filePath": "\/Users\/runner\/work\/1\/s\/iOS\/HopprSDK\/Sources\/Internal\/ActionLayer.swift",
       "kind": "IntegerLiteral",
-      "offset": 11069,
+      "offset": 11126,
       "length": 2,
       "value": "12"
     },
     {
       "filePath": "\/Users\/runner\/work\/1\/s\/iOS\/HopprSDK\/Sources\/Internal\/ActionLayer.swift",
       "kind": "IntegerLiteral",
-      "offset": 11079,
+      "offset": 11136,
       "length": 2,
       "value": "20"
     },
     {
       "filePath": "\/Users\/runner\/work\/1\/s\/iOS\/HopprSDK\/Sources\/Internal\/ActionLayer.swift",
       "kind": "IntegerLiteral",
-      "offset": 11091,
+      "offset": 11148,
       "length": 2,
       "value": "12"
     },
     {
       "filePath": "\/Users\/runner\/work\/1\/s\/iOS\/HopprSDK\/Sources\/Internal\/ActionLayer.swift",
       "kind": "IntegerLiteral",
-      "offset": 11102,
+      "offset": 11159,
       "length": 2,
       "value": "20"
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/1\/s\/iOS\/HopprSDK\/Sources\/Internal\/BackgroundActivity.swift",
+      "kind": "StringLiteral",
+      "offset": 2367,
+      "length": 20,
+      "value": "\"BackgroundActivity\""
     },
     {
       "filePath": "\/Users\/runner\/work\/1\/s\/iOS\/HopprSDK\/Sources\/Internal\/DataRepository.swift",
@@ -4680,14 +4722,14 @@
     {
       "filePath": "\/Users\/runner\/work\/1\/s\/iOS\/HopprSDK\/Sources\/Internal\/ExternalRequests.swift",
       "kind": "StringLiteral",
-      "offset": 8038,
+      "offset": 8062,
       "length": 18,
       "value": "\"ExternalRequests\""
     },
     {
       "filePath": "\/Users\/runner\/work\/1\/s\/iOS\/HopprSDK\/Sources\/Internal\/ExternalRequests.swift",
       "kind": "BooleanLiteral",
-      "offset": 8226,
+      "offset": 8250,
       "length": 5,
       "value": "false"
     },
@@ -4695,41 +4737,41 @@
       "filePath": "\/Users\/runner\/work\/1\/s\/iOS\/HopprSDK\/Sources\/Internal\/HopprInternal.swift",
       "kind": "StringLiteral",
       "offset": 108,
-      "length": 7,
-      "value": "\"2.0.1\""
+      "length": 8,
+      "value": "\"2.0.11\""
     },
     {
       "filePath": "\/Users\/runner\/work\/1\/s\/iOS\/HopprSDK\/Sources\/Internal\/HopprInternal.swift",
       "kind": "StringLiteral",
-      "offset": 264,
+      "offset": 265,
       "length": 7,
       "value": "\"Hoppr\""
     },
     {
       "filePath": "\/Users\/runner\/work\/1\/s\/iOS\/HopprSDK\/Sources\/Internal\/HopprInternal.swift",
       "kind": "StringLiteral",
-      "offset": 920,
+      "offset": 921,
       "length": 14,
       "value": "\"hoppr.sqlite\""
     },
     {
       "filePath": "\/Users\/runner\/work\/1\/s\/iOS\/HopprSDK\/Sources\/Json\/JSONValue.swift",
       "kind": "Array",
-      "offset": 5221,
+      "offset": 5972,
       "length": 2,
       "value": "[]"
     },
     {
       "filePath": "\/Users\/runner\/work\/1\/s\/iOS\/HopprSDK\/Sources\/Json\/JSONValue.swift",
       "kind": "Dictionary",
-      "offset": 5271,
+      "offset": 6022,
       "length": 3,
       "value": "[]"
     },
     {
       "filePath": "\/Users\/runner\/work\/1\/s\/iOS\/HopprSDK\/Sources\/Json\/JSONValue.swift",
       "kind": "IntegerLiteral",
-      "offset": 6434,
+      "offset": 7185,
       "length": 1,
       "value": "0"
     },
@@ -5905,21 +5947,28 @@
     {
       "filePath": "\/Users\/runner\/work\/1\/s\/iOS\/HopprSDK\/Sources\/Video\/VideoController.swift",
       "kind": "StringLiteral",
-      "offset": 4528,
+      "offset": 1609,
+      "length": 16,
+      "value": "\"HopprVideoLoad\""
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/1\/s\/iOS\/HopprSDK\/Sources\/Video\/VideoController.swift",
+      "kind": "StringLiteral",
+      "offset": 4858,
       "length": 15,
       "value": "\"VideoInstance\""
     },
     {
       "filePath": "\/Users\/runner\/work\/1\/s\/iOS\/HopprSDK\/Sources\/Video\/VideoController.swift",
       "kind": "StringLiteral",
-      "offset": 6642,
+      "offset": 7393,
       "length": 2,
       "value": "\"\""
     },
     {
       "filePath": "\/Users\/runner\/work\/1\/s\/iOS\/HopprSDK\/Sources\/Video\/VideoController.swift",
       "kind": "StringLiteral",
-      "offset": 7152,
+      "offset": 7903,
       "length": 17,
       "value": "\"VideoController\""
     },
