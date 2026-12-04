@@ -14,7 +14,7 @@ let package = Package(
     ],
     dependencies: [
         // Version set by the publish pipeline, same as the Flutter SDK version
-        .package(url: "https://github.com/hoppr/swift-package-manager-ios-hoppr.git", exact: "2.0.1")
+        .package(url: "https://github.com/hoppr/swift-package-manager-ios-hoppr.git", exact: "2.0.10-dev")
     ],
     targets: [
         .target(
