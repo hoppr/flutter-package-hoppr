@@ -51,7 +51,8 @@ import 'package:hoppr_sdk/hoppr_sdk.dart';
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
   Hoppr.instance.initialize(
-    appKey: 'APP_KEY',
+    androidAppKey: 'ANDROID_APP_KEY', // one key per platform, provided by Hoppr
+    iosAppKey: 'IOS_APP_KEY',
     userId: 'USER_ID',
     metadata: {'isLoggedIn': true},
     onHostAction: (actionType, data) {},

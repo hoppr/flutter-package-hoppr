@@ -4,7 +4,7 @@ version = "1.0"
 // Maven repository of com.hoppr:hoppr-android: HOPPR_MAVEN_URL from the app's
 // android/gradle.properties, else the repository of the release (set by the publish pipeline,
 // dev or prod Artifact Registry).
-def hopprDefaultMavenUrl = "https://us-central1-maven.pkg.dev/hoppr-androidtv-dev/maven-repo"
+def hopprDefaultMavenUrl = "https://us-central1-maven.pkg.dev/hoppr-androidtv-prod/maven-repo"
 def hopprMavenUrl = rootProject.findProperty("HOPPR_MAVEN_URL") ?: hopprDefaultMavenUrl
 
 buildscript {
@@ -73,5 +73,5 @@ kotlin {
 
 dependencies {
     // Version set by the publish pipeline, same as the Flutter SDK version
-    implementation "com.hoppr:hoppr-android:2.0.1"
+    implementation "com.hoppr:hoppr-android:2.0.12"
 }
