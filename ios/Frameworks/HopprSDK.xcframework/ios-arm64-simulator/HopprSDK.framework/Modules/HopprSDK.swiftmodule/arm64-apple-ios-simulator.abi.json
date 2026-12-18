@@ -4019,6 +4019,13 @@
       },
       {
         "kind": "Import",
+        "name": "UIKit",
+        "printedName": "UIKit",
+        "declKind": "Import",
+        "moduleName": "HopprSDK"
+      },
+      {
+        "kind": "Import",
         "name": "AVFoundation",
         "printedName": "AVFoundation",
         "declKind": "Import",
@@ -4743,35 +4750,35 @@
     {
       "filePath": "\/Users\/runner\/work\/1\/s\/iOS\/HopprSDK\/Sources\/Internal\/ActionLayer.swift",
       "kind": "FloatLiteral",
-      "offset": 9518,
+      "offset": 9636,
       "length": 3,
       "value": "3.5"
     },
     {
       "filePath": "\/Users\/runner\/work\/1\/s\/iOS\/HopprSDK\/Sources\/Internal\/ActionLayer.swift",
       "kind": "IntegerLiteral",
-      "offset": 11126,
+      "offset": 11244,
       "length": 2,
       "value": "12"
     },
     {
       "filePath": "\/Users\/runner\/work\/1\/s\/iOS\/HopprSDK\/Sources\/Internal\/ActionLayer.swift",
       "kind": "IntegerLiteral",
-      "offset": 11136,
+      "offset": 11254,
       "length": 2,
       "value": "20"
     },
     {
       "filePath": "\/Users\/runner\/work\/1\/s\/iOS\/HopprSDK\/Sources\/Internal\/ActionLayer.swift",
       "kind": "IntegerLiteral",
-      "offset": 11148,
+      "offset": 11266,
       "length": 2,
       "value": "12"
     },
     {
       "filePath": "\/Users\/runner\/work\/1\/s\/iOS\/HopprSDK\/Sources\/Internal\/ActionLayer.swift",
       "kind": "IntegerLiteral",
-      "offset": 11159,
+      "offset": 11277,
       "length": 2,
       "value": "20"
     },
@@ -4799,14 +4806,14 @@
     {
       "filePath": "\/Users\/runner\/work\/1\/s\/iOS\/HopprSDK\/Sources\/Internal\/ExternalRequests.swift",
       "kind": "StringLiteral",
-      "offset": 8062,
+      "offset": 8220,
       "length": 18,
       "value": "\"ExternalRequests\""
     },
     {
       "filePath": "\/Users\/runner\/work\/1\/s\/iOS\/HopprSDK\/Sources\/Internal\/ExternalRequests.swift",
       "kind": "BooleanLiteral",
-      "offset": 8250,
+      "offset": 8408,
       "length": 5,
       "value": "false"
     },
@@ -4815,7 +4822,7 @@
       "kind": "StringLiteral",
       "offset": 108,
       "length": 8,
-      "value": "\"2.0.12\""
+      "value": "\"2.0.13\""
     },
     {
       "filePath": "\/Users\/runner\/work\/1\/s\/iOS\/HopprSDK\/Sources\/Internal\/HopprInternal.swift",
@@ -5086,14 +5093,14 @@
     {
       "filePath": "\/Users\/runner\/work\/1\/s\/iOS\/HopprSDK\/Sources\/Network\/HttpClient.swift",
       "kind": "IntegerLiteral",
-      "offset": 3956,
+      "offset": 4138,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/Users\/runner\/work\/1\/s\/iOS\/HopprSDK\/Sources\/Network\/HttpClient.swift",
       "kind": "StringLiteral",
-      "offset": 6143,
+      "offset": 6325,
       "length": 16,
       "value": "\"SessionManager\""
     },
@@ -5560,72 +5567,100 @@
       "value": "\"VideoPlayer\""
     },
     {
+      "filePath": "\/Users\/runner\/work\/1\/s\/iOS\/HopprSDK\/Sources\/Video\/UI\/QrSkip.swift",
+      "kind": "IntegerLiteral",
+      "offset": 459,
+      "length": 1,
+      "value": "3"
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/1\/s\/iOS\/HopprSDK\/Sources\/Video\/UI\/QrSkip.swift",
+      "kind": "IntegerLiteral",
+      "offset": 2527,
+      "length": 2,
+      "value": "15"
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/1\/s\/iOS\/HopprSDK\/Sources\/Video\/UI\/QrSkip.swift",
+      "kind": "StringLiteral",
+      "offset": 2559,
+      "length": 9,
+      "value": "\"VideoQR\""
+    },
+    {
       "filePath": "\/Users\/runner\/work\/1\/s\/iOS\/HopprSDK\/Sources\/Video\/UI\/VideoViewController.swift",
       "kind": "BooleanLiteral",
-      "offset": 955,
+      "offset": 1054,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Users\/runner\/work\/1\/s\/iOS\/HopprSDK\/Sources\/Video\/UI\/VideoViewController.swift",
       "kind": "Array",
-      "offset": 1012,
+      "offset": 1111,
       "length": 2,
       "value": "[]"
     },
     {
       "filePath": "\/Users\/runner\/work\/1\/s\/iOS\/HopprSDK\/Sources\/Video\/UI\/VideoViewController.swift",
       "kind": "BooleanLiteral",
-      "offset": 1043,
+      "offset": 1142,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Users\/runner\/work\/1\/s\/iOS\/HopprSDK\/Sources\/Video\/UI\/VideoViewController.swift",
       "kind": "BooleanLiteral",
-      "offset": 11078,
+      "offset": 1297,
       "length": 4,
       "value": "true"
     },
     {
       "filePath": "\/Users\/runner\/work\/1\/s\/iOS\/HopprSDK\/Sources\/Video\/UI\/VideoViewController.swift",
       "kind": "BooleanLiteral",
-      "offset": 11133,
+      "offset": 13464,
+      "length": 4,
+      "value": "true"
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/1\/s\/iOS\/HopprSDK\/Sources\/Video\/UI\/VideoViewController.swift",
+      "kind": "BooleanLiteral",
+      "offset": 13519,
       "length": 4,
       "value": "true"
     },
     {
       "filePath": "\/Users\/runner\/work\/1\/s\/iOS\/HopprSDK\/Sources\/Video\/UI\/VideoViewController.swift",
       "kind": "StringLiteral",
-      "offset": 11181,
+      "offset": 13567,
       "length": 15,
       "value": "\"VideoActivity\""
     },
     {
       "filePath": "\/Users\/runner\/work\/1\/s\/iOS\/HopprSDK\/Sources\/Video\/UI\/VideoViewController.swift",
       "kind": "Array",
-      "offset": 11947,
+      "offset": 14333,
       "length": 2,
       "value": "[]"
     },
     {
       "filePath": "\/Users\/runner\/work\/1\/s\/iOS\/HopprSDK\/Sources\/Video\/UI\/VideoViewController.swift",
       "kind": "BooleanLiteral",
-      "offset": 16815,
+      "offset": 19201,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Users\/runner\/work\/1\/s\/iOS\/HopprSDK\/Sources\/Video\/UI\/VideoViewController.swift",
       "kind": "IntegerLiteral",
-      "offset": 21331,
+      "offset": 23717,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/Users\/runner\/work\/1\/s\/iOS\/HopprSDK\/Sources\/Video\/UI\/VideoViewController.swift",
       "kind": "IntegerLiteral",
-      "offset": 21334,
+      "offset": 23720,
       "length": 1,
       "value": "0"
     },
@@ -6045,28 +6080,28 @@
     {
       "filePath": "\/Users\/runner\/work\/1\/s\/iOS\/HopprSDK\/Sources\/Video\/VideoController.swift",
       "kind": "StringLiteral",
-      "offset": 1609,
+      "offset": 1644,
       "length": 16,
       "value": "\"HopprVideoLoad\""
     },
     {
       "filePath": "\/Users\/runner\/work\/1\/s\/iOS\/HopprSDK\/Sources\/Video\/VideoController.swift",
       "kind": "StringLiteral",
-      "offset": 4858,
+      "offset": 4976,
       "length": 15,
       "value": "\"VideoInstance\""
     },
     {
       "filePath": "\/Users\/runner\/work\/1\/s\/iOS\/HopprSDK\/Sources\/Video\/VideoController.swift",
       "kind": "StringLiteral",
-      "offset": 7393,
+      "offset": 7629,
       "length": 2,
       "value": "\"\""
     },
     {
       "filePath": "\/Users\/runner\/work\/1\/s\/iOS\/HopprSDK\/Sources\/Video\/VideoController.swift",
       "kind": "StringLiteral",
-      "offset": 7903,
+      "offset": 8139,
       "length": 17,
       "value": "\"VideoController\""
     },
@@ -6115,7 +6150,7 @@
     {
       "filePath": "\/Users\/runner\/work\/1\/s\/iOS\/HopprSDK\/Sources\/Video\/VideoNetwork.swift",
       "kind": "StringLiteral",
-      "offset": 4968,
+      "offset": 6051,
       "length": 24,
       "value": "\"VideoNetworkRepository\""
     }

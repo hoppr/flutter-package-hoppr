@@ -6,6 +6,7 @@ import AVFoundation
 import AdSupport
 import AppTrackingTransparency
 import CommonCrypto
+import CoreImage
 import CryptoKit
 import Foundation
 import ObjectiveC
