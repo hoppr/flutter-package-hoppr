@@ -63,6 +63,38 @@ public struct HopprNativeAd : Swift.Equatable, Swift.Sendable {
   }
   @objc deinit
 }
+@objc @_Concurrency.MainActor final public class HopprAd : UIKit.UIView {
+  @_Concurrency.MainActor final public var adUnit: Swift.String? {
+    get
+    set
+  }
+  @_Concurrency.MainActor final public var onMessage: (([Swift.String : Any]) -> Swift.Void)?
+  @_Concurrency.MainActor final public var onError: ((Swift.String) -> Swift.Void)?
+  @_Concurrency.MainActor final public var onRatioChange: ((CoreFoundation.CGFloat) -> Swift.Void)?
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_Concurrency.MainActor public init(adUnit: Swift.String? = nil)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_Concurrency.MainActor @objc required dynamic public init?(coder: Foundation.NSCoder)
+  #endif
+  @_Concurrency.MainActor final public func sendMessage(_ message: [Swift.String : Any])
+  @_Concurrency.MainActor final public func setHostVisibility(screenShown: Swift.Bool, ratio: CoreFoundation.CGFloat)
+  @_Concurrency.MainActor final public func destroy()
+  @_Concurrency.MainActor @objc override final public var intrinsicContentSize: CoreFoundation.CGSize {
+    @objc get
+  }
+  @_Concurrency.MainActor @objc override final public func sizeThatFits(_ size: CoreFoundation.CGSize) -> CoreFoundation.CGSize
+  @_Concurrency.MainActor @objc override final public func layoutSubviews()
+  @_Concurrency.MainActor @objc override final public func didMoveToWindow()
+  @objc deinit
+}
+@_Concurrency.MainActor @preconcurrency public struct HopprAdView : SwiftUICore.View {
+  @_Concurrency.MainActor @preconcurrency public init(adUnit: Swift.String, onError: @escaping (Swift.String) -> Swift.Void = { _ in }, onMessage: @escaping ([Swift.String : Any]) -> Swift.Void = { _ in })
+  @_Concurrency.MainActor @preconcurrency public var body: some SwiftUICore.View {
+    get
+  }
+  public typealias Body = @_opaqueReturnTypeOf("$s8HopprSDK0A6AdViewV4bodyQrvp", 0) __
+}
 @frozen public enum AdvertType : Swift.String, Swift.Sendable, Swift.Equatable {
   case video
   case interstitial
@@ -134,6 +166,17 @@ extension SwiftUICore.View {
   @_Concurrency.MainActor @preconcurrency public func hopprScreen(_ screenName: Swift.String, params: [Swift.String : Any] = [:]) -> some SwiftUICore.View
   
 }
+public enum HopprTestAd {
+  public static let leaderboard: Swift.String
+  public static let superLeaderboard: Swift.String
+  public static let billboard: Swift.String
+  public static let mediumRectangle: Swift.String
+  public static let halfPage: Swift.String
+  public static let skyscraper: Swift.String
+  public static let smartphoneBanner: Swift.String
+  public static let masthead: Swift.String
+}
+extension HopprSDK.HopprAdView : Swift.Sendable {}
 extension HopprSDK.AdvertType : Swift.Hashable {}
 extension HopprSDK.AdvertType : Swift.RawRepresentable {}
 extension HopprSDK.AdvertType : Swift.BitwiseCopyable {}

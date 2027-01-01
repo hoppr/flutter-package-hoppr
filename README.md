@@ -77,4 +77,7 @@ final state = await Hoppr.instance.getAdvertState('Video');
 final vast = await Hoppr.instance.requestVideoAd('Video');   // VideoSuccess(content: VAST XML)
 final tag = await Hoppr.instance.requestVideoTag('Video');   // VideoSuccess(content: tag URL)
 final banner = await Hoppr.instance.requestBannerAd('Banner'); // BannerAdSuccess(BannerAdData)
+
+// An ad placed in your layout (Android phones and iPhone)
+HopprAd(adUnit: HopprTestAd.masthead, onMessage: (message) {}, onError: (error) {})
 ```

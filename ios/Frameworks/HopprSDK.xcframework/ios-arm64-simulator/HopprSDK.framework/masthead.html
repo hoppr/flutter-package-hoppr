@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <!-- Designed at 1920 x 480: HopprAd scales the page to the slot width. Without minimum-scale, a
+         WebView stops at 25 % and cuts the page on a phone. -->
+    <meta name="viewport" content="width=1920,minimum-scale=0.1">
+    <title>Hoppr masthead</title>
+    <style>
+        html, body { margin: 0; padding: 0; width: 1920px; height: 480px; overflow: hidden; background: transparent; }
+        html { -webkit-text-size-adjust: 100%; touch-action: pan-y; }   /* iOS: no text or finger zoom */
+        /* Touch: horizontal swipes are for the carousel, vertical ones for the host's page. */
+        /* A finger that rests on an image would start the image menu of iOS, and the swipe be lost. */
+        body { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+        img { pointer-events: none; }
+        body { touch-action: pan-y; cursor: pointer; }   /* iOS sends click events only with a pointer cursor */
+        body { position: relative; font-family: Roboto, "Helvetica Neue", Arial, sans-serif; }
+        /* Carousel: the current card in the middle, the edge of its neighbours visible on each side.
+           Each card is 1640 x 410 (the 4:1 ratio of the banners), centered, then moved by its class. */
+        .card { position: absolute; top: 35px; left: 140px; width: 1640px; height: 410px; overflow: hidden;
+                border-radius: 16px; background: #222; opacity: 0; z-index: 0;
+                transition: transform .4s, opacity .4s, box-shadow .2s; }
+        .card.on { opacity: 1; z-index: 2; transform: none; }
+        .card.prev { opacity: .5; z-index: 1; transform: translateX(-1668px); }
+        .card.next { opacity: .5; z-index: 1; transform: translateX(1668px); }
+        /* Focused: the middle card grows, the neighbours move out to keep the gap. */
+        body.focused .card.on { transform: scale(1.05); box-shadow: 0 0 0 6px #fff; }
+        body.focused .card.prev { transform: translateX(-1709px); }
+        body.focused .card.next { transform: translateX(1709px); }
+        .card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .label { position: absolute; left: 48px; bottom: 40px; background: #fff; color: #111;
+                 font-size: 26px; font-weight: 600; line-height: 1; padding: 9px 16px; border-radius: 6px; }
+        .cta { position: absolute; right: 48px; bottom: 32px; background: rgba(255,255,255,.92); color: #111;
+               font-size: 30px; font-weight: 700; line-height: 1; padding: 16px 30px; border-radius: 10px; }
+        body.focused .cta { background: #fff; box-shadow: 0 0 0 5px #fff, 0 0 0 9px rgba(0,0,0,.6); }
+        /* Vertical list of buttons of a card (settings.fillers[].buttons). */
+        .buttons { position: absolute; top: 55px; right: 56px; width: 420px; }
+        .button { height: 86px; margin-bottom: 21px; border-radius: 12px; background: rgba(20,20,24,.78); color: #fff;
+                  font-size: 32px; font-weight: 600; line-height: 86px; text-align: center;
+                  transition: transform .15s; }   /* no color transition: the WebView flashes the old color at its end */
+        body.focused .card.on .button.selected { background: #fff; color: #111; transform: scale(1.08);
+                  box-shadow: 0 0 0 4px rgba(0,0,0,.6); }
+        #dots { position: absolute; left: 0; right: 0; bottom: 80px; text-align: center; font-size: 0; z-index: 3; }
+        .dot { display: inline-block; width: 14px; height: 14px; margin: 0 7px; border-radius: 50%; background: rgba(255,255,255,.45); }
+        .dot.on { background: #fff; }
+    </style>
+</head>
+
+<body>
+    <div id="cards"></div>
+    <div id="dots"></div>
+    <script>
+    (function () {
+        'use strict';
+
+        // ---- Hoppr data, from the HopprAd bridge --------------------------------------
+        // Without the SDK (desktop browser) there is no bridge: the page runs without ad unit data.
+        var bridge = window.Hoppr;
+        function read(getter) {
+            try {
+                return bridge && bridge[getter] ? JSON.parse(bridge[getter]()) : null;
+            } catch (e) {
+                console.error('[masthead] ' + getter + ' failed', e);
+                return null;
+            }
+        }
+        var display = read('getDisplay');
+        var userProperties = read('getUserProperties');
+        var advertisement = read('getAdvertisement');
+
+        // A user property is { value: '["id"]', append }: its value is JSON, often a list. Gives the first item.
+        function userProperty(name) {
+            try {
+                var value = JSON.parse(userProperties[name].value);
+                return Array.isArray(value) ? value[0] : value;
+            } catch (e) {
+                return null;   // unknown property, or no SDK
+            }
+        }
+
+        // ---- Settings (edit here, per ad unit) ---------------------------------------------------
+        // Sample filler images until Arçelik sends theirs (1920 x 480).
+        var settings = {
+            adDurationMs: 8000,
+            fillerDurationMs: 5000,
+            adRequestsEnabled: true,
+            labelText: 'Ad',
+            ctaQrText: 'Scan QR code',
+            ctaOpenText: 'Discover',
+            fillers: [
+                { imageUrl: 'https://picsum.photos/seed/hoppr-filler-1/1920/480.jpg', destination: null },
+                { imageUrl: 'https://picsum.photos/seed/hoppr-filler-2/1920/480.jpg', destination: null },
+                { imageUrl: 'https://picsum.photos/seed/hoppr-filler-3/1920/480.jpg', destination: null,
+                  // Sample: a vertical list of buttons (3 at most), up/down to move, instead of a single destination.
+                  buttons: [
+                      { text: 'Watch now', destination: 'demo://watch' },
+                      { text: 'Details', destination: 'demo://details' },
+                      { text: 'Add to my list', destination: 'demo://add-to-list' }
+                  ] }
+            ]
+        };
+        // HopprTestAd.MASTHEAD: the SDK defines the sample cards here, and no ad is requested.
+        var testAd = window.hopprTestAd;
+        if (testAd) {
+            settings.labelText = testAd.label;
+            settings.fillers = testAd.fillers;
+        }
+        // SpringServe native asset id of the 1920 x 1080 QR image (to agree with SpringServe).
+        var QR_ASSET_ID = 4;
+
+        function post(message) {
+            if (bridge) bridge.sendMessage(JSON.stringify(message));
+            else console.log('[masthead] message', JSON.stringify(message));
+        }
+
+        // ---- State --------------------------------------------------------------------------
+        var cards = [];          // { kind: 'ad'|'filler', imageUrl, action, ad, loaded }
+        var current = 0;
+        var selected = 0;        // button of the current card, when it has a list
+        var visible = false;     // at least half on screen
+        var focused = false;
+        var timer = null;
+        var displayCounted = false;
+        var requestId = 0;
+        var declaredKeys = null;
+
+        // ---- Utilities ----------------------------------------------------------------------
+        function fire(urls) {
+            for (var i = 0; i < (urls || []).length; i++) {
+                if (!urls[i]) continue;
+                fetch(urls[i], { mode: 'no-cors', credentials: 'include' })
+                    .catch(function (e) { console.error('[masthead] tracker error', e); });
+            }
+        }
+
+        function el(tag, className, text) {
+            var node = document.createElement(tag);
+            if (className) node.className = className;
+            if (text) node.textContent = text;
+            return node;
+        }
+
+        // ---- Ad --------------------------------------------------------------------------------
+        // SpringServe native response -> { banners, qrUrl, destination, clickTrackers, impTrackers }.
+        // Convention until agreed with SpringServe: every image asset is a banner (3 = takeover),
+        // except the QR_ASSET_ID image; link.url is the in-app destination.
+        function parseAd(adm) {
+            var n = adm && adm.native ? adm.native : adm;
+            if (!n) return null;
+            var banners = [];
+            var qrUrl = null;
+            var assets = n.assets || [];
+            for (var i = 0; i < assets.length; i++) {
+                var asset = assets[i];
+                if (!asset || !asset.img || !asset.img.url) continue;
+                if (asset.id === QR_ASSET_ID) qrUrl = asset.img.url;
+                else banners.push(asset.img.url);
+            }
+            if (!banners.length) return null;
+            var link = n.link || {};
+            return {
+                banners: banners,
+                qrUrl: qrUrl,
+                destination: link.url || null,
+                clickTrackers: link.clicktrackers || [],
+                impTrackers: n.imptrackers || []
+            };
+        }
+
+        function hasAd() {
+            for (var i = 0; i < cards.length; i++) if (cards[i].kind === 'ad') return true;
+            return false;
+        }
+
+        // On a new visit the current cards stay until the new decision, so the slot never flickers.
+        function requestAd() {
+            var id = ++requestId;
+            if (testAd) {
+                build(testAd.ad);
+                return;
+            }
+            if (!cards.length || !settings.adRequestsEnabled) build(null);
+            if (!settings.adRequestsEnabled) return;
+
+            var adTag = advertisement && advertisement.adTag;
+            var width = display && display.size && display.size.width;
+            var height = display && display.size && display.size.height;
+            if (!adTag || !width || !height) {
+                console.warn('[masthead] missing adTag, width or height: fillers only');
+                if (hasAd()) build(null);
+                return;
+            }
+            var ppid = userProperty('ppid');
+            var endpoint = 'https://tiles.springserve.com/nv/' + adTag
+                + '?w=' + width + '&h=' + height
+                + '&cb=' + new Date().getTime()
+                + '&did=' + encodeURIComponent(ppid || '')
+                + '&ua=' + encodeURIComponent(navigator.userAgent);
+
+            fetch(endpoint)
+                .then(function (r) {
+                    if (r.status !== 200) throw new Error('HTTP ' + r.status);
+                    return r.json();
+                })
+                .then(function (data) {
+                    if (id !== requestId) return;
+                    var ad = parseAd(JSON.parse(data.seatbid[0].bid[0].adm));
+                    if (!ad) throw new Error('no image in the ad response');
+                    build(ad);
+                })
+                .catch(function (e) {
+                    // No fill, network or parsing error: card 1 shows filler 1.
+                    if (id !== requestId) return;
+                    if (hasAd()) build(null);
+                    console.warn('[masthead] no ad', e && e.message ? e.message : e);
+                    post({ type: 'analytics', name: 'no_ad', params: { reason: String(e && e.message ? e.message : e) } });
+                });
+        }
+
+        // ---- Cards --------------------------------------------------------------------------
+        function fillerCard(index) {
+            var filler = settings.fillers[index] || {};
+            return {
+                kind: 'filler',
+                imageUrl: filler.imageUrl,
+                action: filler.destination ? { type: 'open', destination: filler.destination } : null,
+                buttons: filler.buttons || [],
+                ad: null
+            };
+        }
+
+        function adCard(ad, banner) {
+            var action = null;
+            if (ad.qrUrl) action = { type: 'qr', url: ad.qrUrl };
+            else if (ad.destination) action = { type: 'open', destination: ad.destination };
+            return { kind: 'ad', imageUrl: banner, action: action, buttons: [], ad: ad };
+        }
+
+        function build(ad) {
+            if (ad && ad.banners.length >= 3) {
+                cards = [adCard(ad, ad.banners[0]), adCard(ad, ad.banners[1]), adCard(ad, ad.banners[2])];
+            } else {
+                cards = [ad ? adCard(ad, ad.banners[0]) : fillerCard(0), fillerCard(1), fillerCard(2)];
+            }
+            cards = cards.filter(function (card) { return !!card.imageUrl; });
+            render();
+            show(0);
+        }
+
+        function render() {
+            var container = document.getElementById('cards');
+            var dots = document.getElementById('dots');
+            container.innerHTML = '';
+            dots.innerHTML = '';
+            cards.forEach(function (card, index) {
+                var node = el('div', 'card');
+                var img = el('img');
+                img.onload = function () {
+                    card.loaded = true;
+                    if (index === current) countDisplay();
+                };
+                img.onerror = function () {
+                    if (cards[index] !== card) return;   // an image of a previous ad
+                    console.warn('[masthead] image failed', card.imageUrl);
+                    if (card.kind === 'ad') {
+                        // Broken creative: show the filler of that position instead.
+                        cards[index] = fillerCard(index);
+                        render();
+                        if (index === current) {
+                            show(current);
+                        } else {   // the card on screen stays: not a new display, so no new impression
+                            layout();
+                            select(selected);
+                        }
+                    }
+                };
+                img.src = card.imageUrl;
+                node.appendChild(img);
+                if (card.kind === 'ad') node.appendChild(el('div', 'label', settings.labelText));
+                if (card.action) {
+                    node.appendChild(el('div', 'cta',
+                        card.action.type === 'qr' ? settings.ctaQrText : settings.ctaOpenText));
+                }
+                if (card.buttons.length) {
+                    var list = el('div', 'buttons');
+                    card.buttons.forEach(function (button) { list.appendChild(el('div', 'button', button.text)); });
+                    node.appendChild(list);
+                    card.list = list;
+                }
+                card.node = node;
+                container.appendChild(node);
+                dots.appendChild(el('span', 'dot'));
+            });
+            dots.style.display = cards.length > 1 ? '' : 'none';
+        }
+
+        // With two cards the other one is only shown on the right.
+        function position(index) {
+            if (index === current) return ' on';
+            if (index === (current + 1) % cards.length) return ' next';
+            if (index === (current - 1 + cards.length) % cards.length) return ' prev';
+            return '';
+        }
+
+        // A card going from one side to the other fades in there, instead of crossing the middle card.
+        function place(node, className) {
+            var before = node.className;
+            var wraps = (before === 'card prev' && className === 'card next')
+                || (before === 'card next' && className === 'card prev');
+            if (wraps) {
+                node.style.transition = 'none';
+                node.style.opacity = '0';
+            }
+            node.className = className;
+            if (wraps) {
+                node.offsetWidth;   // applies the jump before the transition is back
+                node.style.transition = '';
+                node.style.opacity = '';
+            }
+        }
+
+        function layout() {
+            var dotNodes = document.getElementById('dots').children;
+            for (var i = 0; i < cards.length; i++) {
+                place(cards[i].node, 'card' + position(i));
+                if (dotNodes[i]) dotNodes[i].className = i === current ? 'dot on' : 'dot';
+            }
+        }
+
+        function show(index) {
+            if (!cards.length) return;
+            current = (index + cards.length) % cards.length;
+            layout();
+            displayCounted = false;
+            countDisplay();
+            schedule();
+            select(0);
+        }
+
+        // ---- Rotation -----------------------------------------------------------------------
+        function schedule() {
+            clearTimeout(timer);
+            timer = null;
+            if (!visible || focused || cards.length < 2) return;
+            var card = cards[current];
+            timer = setTimeout(function () { show(current + 1); },
+                card.kind === 'ad' ? settings.adDurationMs : settings.fillerDurationMs);
+        }
+
+        // ---- Impressions: every display of an ad card, while visible and loaded ----------------
+        function countDisplay() {
+            var card = cards[current];
+            if (displayCounted || !visible || !card || card.kind !== 'ad' || !card.loaded) return;
+            displayCounted = true;
+            fire(card.ad.impTrackers);
+            post({ type: 'analytics', name: 'impression', params: { card: current + 1, takeover: cards.length === 3 && cards[1].kind === 'ad' } });
+        }
+
+        // ---- Remote keys --------------------------------------------------------------------
+        function select(index) {
+            var card = cards[current];
+            if (!card) return;
+            selected = Math.max(0, Math.min(index, card.buttons.length - 1));
+            for (var i = 0; i < card.buttons.length; i++) {
+                card.list.children[i].className = i === selected ? 'button selected' : 'button';
+            }
+            declareKeys();
+        }
+
+        function currentAction() {
+            var card = cards[current];
+            if (!card) return null;
+            var button = card.buttons[selected];
+            return button ? { type: 'open', destination: button.destination } : card.action;
+        }
+
+        function declareKeys() {
+            var absorb = [];
+            if (cards.length > 1) absorb.push('dpad_left', 'dpad_right');
+            if (currentAction()) absorb.push('dpad_center', 'enter', 'numpad_enter');
+            // Up on the first button and down on the last one go back to the host: focus leaves the slot.
+            var buttons = cards[current] ? cards[current].buttons : [];
+            if (selected > 0) absorb.push('dpad_up');
+            if (selected < buttons.length - 1) absorb.push('dpad_down');
+            var key = absorb.join(',');
+            if (key === declaredKeys) return;
+            declaredKeys = key;
+            post({ type: 'configure', keys: absorb });
+        }
+
+        function activate() {
+            var card = cards[current];
+            var action = currentAction();
+            if (!action) return;
+            if (card.kind === 'ad') fire(card.ad.clickTrackers);
+            post({ type: 'analytics', name: 'click', params: { card: current + 1, kind: card.kind, action: action.type } });
+            if (action.type === 'qr') post({ type: 'showImage', url: action.url });
+            else post({ type: 'open', destination: action.destination, kind: card.kind });
+        }
+
+        document.addEventListener('keydown', function (e) {
+            if (touched) {   // back to the remote: this key is not lost
+                touched = false;
+                focused = true;
+                document.body.className = 'focused';
+                schedule();
+            }
+            if (!focused && bridge) return;   // without the SDK, keys always work
+            switch (e.keyCode) {
+                case 37: show(current - 1); break;           // left
+                case 39: show(current + 1); break;           // right
+                case 38: select(selected - 1); break;        // up
+                case 40: select(selected + 1); break;        // down
+                case 13: case 23: activate(); break;         // ok
+                default: return;
+            }
+            e.preventDefault();
+        });
+
+        // ---- Touch --------------------------------------------------------------------------
+        var touched = false;     // then no focus effect: it is for the remote
+        var touchStart = null;
+
+        document.addEventListener('touchstart', function (e) {
+            touched = true;
+            schedule();   // or the card could change under the finger, and the swipe skip one
+            touchStart = e.touches.length === 1 ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null;
+        });
+        document.addEventListener('touchend', function (e) {
+            if (!touchStart) return;
+            var dx = e.changedTouches[0].clientX - touchStart.x;
+            var dy = e.changedTouches[0].clientY - touchStart.y;
+            touchStart = null;
+            if (Math.abs(dx) < 120 || Math.abs(dx) < Math.abs(dy) * 1.5) return;   // page pixels, of 1920
+            show(dx < 0 ? current + 1 : current - 1);
+        });
+        document.addEventListener('click', function (e) {
+            var card = cards[current];
+            if (!card) return;
+            for (var i = 0; i < card.buttons.length; i++) {
+                if (card.list.children[i] === e.target) {
+                    select(i);
+                    activate();
+                    return;
+                }
+            }
+            for (var j = 0; j < cards.length; j++) {
+                if (j !== current && cards[j].node.contains(e.target)) {
+                    show(j);
+                    return;
+                }
+            }
+            if (!card.buttons.length && card.node.contains(e.target)) activate();
+        });
+
+        // ---- SDK events ---------------------------------------------------------------------
+        window.addEventListener('hoppr', function (e) {
+            var event = e.detail || {};
+            switch (event.type) {
+                case 'focus':
+                    if (touched) break;
+                    focused = true;
+                    document.body.className = 'focused';
+                    // Coming from below: start on the last button, the closest one.
+                    if (event.direction === 'up') select(cards[current] ? cards[current].buttons.length - 1 : 0);
+                    else if (event.direction === 'down') select(0);
+                    schedule();
+                    break;
+                case 'blur':
+                    focused = false;
+                    document.body.className = '';
+                    schedule();
+                    break;
+                case 'signal':
+                    // Sent by a SignalAdvertNode of a Hoppr graph.
+                    if (event.value === 'refresh') requestAd();
+                    else console.warn('[masthead] unknown signal', event.value);
+                    break;
+            }
+        });
+
+        // ---- State: the SDK gives the facts, the rules are here ----------------------------------
+        // Without the SDK (desktop browser) the page counts as visible.
+        var visit = null;
+        function checkState() {
+            if (!bridge) return onState({ ratio: 1, visit: 1 });
+            // Android gives the state at once, iOS a promise.
+            Promise.resolve(bridge.getState()).then(function (json) { onState(JSON.parse(json)); });
+        }
+
+        function onState(now) {
+            // Android: a slot resized while the page loads can stay zoomed in.
+            if (window.visualViewport && visualViewport.width < 1919) fit();
+            // A new visit of the home screen: a new ad decision.
+            if (now.ratio > 0 && now.visit !== visit) {
+                if (visit !== null) requestAd();
+                visit = now.visit;
+            }
+            var nowVisible = now.ratio >= 0.5;
+            if (nowVisible === visible) return;
+            visible = nowVisible;
+            if (visible) countDisplay(); else displayCounted = false;
+            schedule();
+        }
+
+        function fit() { if (bridge) post({ type: 'zoomBy', value: 0.1 }); }   // the smallest zoom shows it all
+
+        requestAd();
+        checkState();
+        setInterval(checkState, 250);
+        if (!window.visualViewport) {   // before Chrome 61, the page can't see that it is cut
+            fit();
+            window.addEventListener('resize', fit);
+        }
+        post({ type: 'configure', focusable: true });
+        post({ type: 'ready' });
+    })();
+    </script>
+</body>
+
+</html>

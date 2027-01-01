@@ -19,6 +19,7 @@ public final class HopprSdkPlugin: NSObject, FlutterPlugin {
     public static func register(with registrar: FlutterPluginRegistrar) {
         let channel = FlutterMethodChannel(name: channelName, binaryMessenger: registrar.messenger())
         registrar.addMethodCallDelegate(HopprSdkPlugin(channel: channel), channel: channel)
+        registrar.register(HopprAdPlatformView.Factory(messenger: registrar.messenger()), withId: HopprAdPlatformView.viewType)
     }
 
     public func handle(_ call: FlutterMethodCall, result: @escaping FlutterResult) {

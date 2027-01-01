@@ -2,6 +2,8 @@
 
 ## Next version (unreleased)
 
+- `HopprAd` widget: an ad placed in your layout, on Android phones and iPhone, with `HopprAdController`
+  to send messages to its page, and `HopprTestAd` ad units to test with.
 - **Breaking:** `initialize` takes `androidAppKey` and `iosAppKey` (one Hoppr app key per
   platform) instead of `appKey`. The SDK uses the key of the running platform.
 

@@ -35,6 +35,9 @@ class HopprSdkPlugin : FlutterPlugin, MethodChannel.MethodCallHandler, ActivityA
     override fun onAttachedToEngine(binding: FlutterPlugin.FlutterPluginBinding) {
         context = binding.applicationContext
         channel = MethodChannel(binding.binaryMessenger, CHANNEL).also { it.setMethodCallHandler(this) }
+        binding.platformViewRegistry.registerViewFactory(
+            HopprAdPlatformView.VIEW_TYPE, HopprAdPlatformView.Factory(binding.binaryMessenger)
+        )
     }
 
     override fun onDetachedFromEngine(binding: FlutterPlugin.FlutterPluginBinding) {

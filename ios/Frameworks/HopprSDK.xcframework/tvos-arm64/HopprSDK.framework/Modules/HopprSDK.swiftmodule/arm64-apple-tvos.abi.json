@@ -466,6 +466,34 @@
       },
       {
         "kind": "Import",
+        "name": "Foundation",
+        "printedName": "Foundation",
+        "declKind": "Import",
+        "moduleName": "HopprSDK"
+      },
+      {
+        "kind": "Import",
+        "name": "Foundation",
+        "printedName": "Foundation",
+        "declKind": "Import",
+        "moduleName": "HopprSDK"
+      },
+      {
+        "kind": "Import",
+        "name": "UIKit",
+        "printedName": "UIKit",
+        "declKind": "Import",
+        "moduleName": "HopprSDK"
+      },
+      {
+        "kind": "Import",
+        "name": "UIKit",
+        "printedName": "UIKit",
+        "declKind": "Import",
+        "moduleName": "HopprSDK"
+      },
+      {
+        "kind": "Import",
         "name": "UIKit",
         "printedName": "UIKit",
         "declKind": "Import",
@@ -664,8 +692,8 @@
       },
       {
         "kind": "Import",
-        "name": "Foundation",
-        "printedName": "Foundation",
+        "name": "UIKit",
+        "printedName": "UIKit",
         "declKind": "Import",
         "moduleName": "HopprSDK"
       },
@@ -1862,6 +1890,1326 @@
             "printedName": "SendableMetatype",
             "usr": "s:s16SendableMetatypeP",
             "mangledName": "$ss16SendableMetatypeP"
+          }
+        ]
+      },
+      {
+        "kind": "Import",
+        "name": "SwiftUI",
+        "printedName": "SwiftUI",
+        "declKind": "Import",
+        "moduleName": "HopprSDK"
+      },
+      {
+        "kind": "Import",
+        "name": "UIKit",
+        "printedName": "UIKit",
+        "declKind": "Import",
+        "moduleName": "HopprSDK"
+      },
+      {
+        "kind": "TypeDecl",
+        "name": "HopprAd",
+        "printedName": "HopprAd",
+        "children": [
+          {
+            "kind": "Var",
+            "name": "adUnit",
+            "printedName": "adUnit",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.String?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:8HopprSDK0A2AdC6adUnitSSSgvp",
+            "mangledName": "$s8HopprSDK0A2AdC6adUnitSSSgvp",
+            "moduleName": "HopprSDK",
+            "declAttributes": [
+              "HasInitialValue",
+              "Final",
+              "Custom",
+              "HasStorage",
+              "AccessControl",
+              "RawDocComment"
+            ],
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "Swift.String?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "String",
+                        "printedName": "Swift.String",
+                        "usr": "s:SS"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:8HopprSDK0A2AdC6adUnitSSSgvg",
+                "mangledName": "$s8HopprSDK0A2AdC6adUnitSSSgvg",
+                "moduleName": "HopprSDK",
+                "implicit": true,
+                "declAttributes": [
+                  "Final"
+                ],
+                "accessorKind": "get"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Set",
+                "printedName": "Set()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "Swift.String?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "String",
+                        "printedName": "Swift.String",
+                        "usr": "s:SS"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:8HopprSDK0A2AdC6adUnitSSSgvs",
+                "mangledName": "$s8HopprSDK0A2AdC6adUnitSSSgvs",
+                "moduleName": "HopprSDK",
+                "implicit": true,
+                "declAttributes": [
+                  "Final"
+                ],
+                "accessorKind": "set"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Modify",
+                "printedName": "Modify()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:8HopprSDK0A2AdC6adUnitSSSgvM",
+                "mangledName": "$s8HopprSDK0A2AdC6adUnitSSSgvM",
+                "moduleName": "HopprSDK",
+                "implicit": true,
+                "declAttributes": [
+                  "Final"
+                ],
+                "accessorKind": "_modify"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "onMessage",
+            "printedName": "onMessage",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "(([Swift.String : Any]) -> ())?",
+                "children": [
+                  {
+                    "kind": "TypeFunc",
+                    "name": "Function",
+                    "printedName": "([Swift.String : Any]) -> ()",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Void",
+                        "printedName": "()"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Dictionary",
+                        "printedName": "[Swift.String : Any]",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "String",
+                            "printedName": "Swift.String",
+                            "usr": "s:SS"
+                          },
+                          {
+                            "kind": "TypeNominal",
+                            "name": "ProtocolComposition",
+                            "printedName": "Any"
+                          }
+                        ],
+                        "usr": "s:SD"
+                      }
+                    ]
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:8HopprSDK0A2AdC9onMessageySDySSypGcSgvp",
+            "mangledName": "$s8HopprSDK0A2AdC9onMessageySDySSypGcSgvp",
+            "moduleName": "HopprSDK",
+            "declAttributes": [
+              "HasInitialValue",
+              "Final",
+              "Custom",
+              "HasStorage",
+              "AccessControl",
+              "RawDocComment"
+            ],
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "(([Swift.String : Any]) -> ())?",
+                    "children": [
+                      {
+                        "kind": "TypeFunc",
+                        "name": "Function",
+                        "printedName": "([Swift.String : Any]) -> ()",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "Void",
+                            "printedName": "()"
+                          },
+                          {
+                            "kind": "TypeNominal",
+                            "name": "Dictionary",
+                            "printedName": "[Swift.String : Any]",
+                            "children": [
+                              {
+                                "kind": "TypeNominal",
+                                "name": "String",
+                                "printedName": "Swift.String",
+                                "usr": "s:SS"
+                              },
+                              {
+                                "kind": "TypeNominal",
+                                "name": "ProtocolComposition",
+                                "printedName": "Any"
+                              }
+                            ],
+                            "usr": "s:SD"
+                          }
+                        ]
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:8HopprSDK0A2AdC9onMessageySDySSypGcSgvg",
+                "mangledName": "$s8HopprSDK0A2AdC9onMessageySDySSypGcSgvg",
+                "moduleName": "HopprSDK",
+                "implicit": true,
+                "declAttributes": [
+                  "Final"
+                ],
+                "accessorKind": "get"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Set",
+                "printedName": "Set()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "(([Swift.String : Any]) -> ())?",
+                    "children": [
+                      {
+                        "kind": "TypeFunc",
+                        "name": "Function",
+                        "printedName": "([Swift.String : Any]) -> ()",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "Void",
+                            "printedName": "()"
+                          },
+                          {
+                            "kind": "TypeNominal",
+                            "name": "Dictionary",
+                            "printedName": "[Swift.String : Any]",
+                            "children": [
+                              {
+                                "kind": "TypeNominal",
+                                "name": "String",
+                                "printedName": "Swift.String",
+                                "usr": "s:SS"
+                              },
+                              {
+                                "kind": "TypeNominal",
+                                "name": "ProtocolComposition",
+                                "printedName": "Any"
+                              }
+                            ],
+                            "usr": "s:SD"
+                          }
+                        ]
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:8HopprSDK0A2AdC9onMessageySDySSypGcSgvs",
+                "mangledName": "$s8HopprSDK0A2AdC9onMessageySDySSypGcSgvs",
+                "moduleName": "HopprSDK",
+                "implicit": true,
+                "declAttributes": [
+                  "Final"
+                ],
+                "accessorKind": "set"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Modify",
+                "printedName": "Modify()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:8HopprSDK0A2AdC9onMessageySDySSypGcSgvM",
+                "mangledName": "$s8HopprSDK0A2AdC9onMessageySDySSypGcSgvM",
+                "moduleName": "HopprSDK",
+                "implicit": true,
+                "declAttributes": [
+                  "Final"
+                ],
+                "accessorKind": "_modify"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "onError",
+            "printedName": "onError",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "((Swift.String) -> ())?",
+                "children": [
+                  {
+                    "kind": "TypeFunc",
+                    "name": "Function",
+                    "printedName": "(Swift.String) -> ()",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Void",
+                        "printedName": "()"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "String",
+                        "printedName": "Swift.String",
+                        "usr": "s:SS"
+                      }
+                    ]
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:8HopprSDK0A2AdC7onErrorySScSgvp",
+            "mangledName": "$s8HopprSDK0A2AdC7onErrorySScSgvp",
+            "moduleName": "HopprSDK",
+            "declAttributes": [
+              "HasInitialValue",
+              "Final",
+              "Custom",
+              "HasStorage",
+              "AccessControl",
+              "RawDocComment"
+            ],
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "((Swift.String) -> ())?",
+                    "children": [
+                      {
+                        "kind": "TypeFunc",
+                        "name": "Function",
+                        "printedName": "(Swift.String) -> ()",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "Void",
+                            "printedName": "()"
+                          },
+                          {
+                            "kind": "TypeNominal",
+                            "name": "String",
+                            "printedName": "Swift.String",
+                            "usr": "s:SS"
+                          }
+                        ]
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:8HopprSDK0A2AdC7onErrorySScSgvg",
+                "mangledName": "$s8HopprSDK0A2AdC7onErrorySScSgvg",
+                "moduleName": "HopprSDK",
+                "implicit": true,
+                "declAttributes": [
+                  "Final"
+                ],
+                "accessorKind": "get"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Set",
+                "printedName": "Set()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "((Swift.String) -> ())?",
+                    "children": [
+                      {
+                        "kind": "TypeFunc",
+                        "name": "Function",
+                        "printedName": "(Swift.String) -> ()",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "Void",
+                            "printedName": "()"
+                          },
+                          {
+                            "kind": "TypeNominal",
+                            "name": "String",
+                            "printedName": "Swift.String",
+                            "usr": "s:SS"
+                          }
+                        ]
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:8HopprSDK0A2AdC7onErrorySScSgvs",
+                "mangledName": "$s8HopprSDK0A2AdC7onErrorySScSgvs",
+                "moduleName": "HopprSDK",
+                "implicit": true,
+                "declAttributes": [
+                  "Final"
+                ],
+                "accessorKind": "set"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Modify",
+                "printedName": "Modify()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:8HopprSDK0A2AdC7onErrorySScSgvM",
+                "mangledName": "$s8HopprSDK0A2AdC7onErrorySScSgvM",
+                "moduleName": "HopprSDK",
+                "implicit": true,
+                "declAttributes": [
+                  "Final"
+                ],
+                "accessorKind": "_modify"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "onRatioChange",
+            "printedName": "onRatioChange",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "((CoreGraphics.CGFloat) -> ())?",
+                "children": [
+                  {
+                    "kind": "TypeFunc",
+                    "name": "Function",
+                    "printedName": "(CoreGraphics.CGFloat) -> ()",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Void",
+                        "printedName": "()"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "CGFloat",
+                        "printedName": "CoreGraphics.CGFloat",
+                        "usr": "s:14CoreFoundation7CGFloatV"
+                      }
+                    ]
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:8HopprSDK0A2AdC13onRatioChangey14CoreFoundation7CGFloatVcSgvp",
+            "mangledName": "$s8HopprSDK0A2AdC13onRatioChangey12CoreGraphics7CGFloatVcSgvp",
+            "moduleName": "HopprSDK",
+            "declAttributes": [
+              "HasInitialValue",
+              "Final",
+              "Custom",
+              "HasStorage",
+              "AccessControl",
+              "RawDocComment"
+            ],
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "((CoreGraphics.CGFloat) -> ())?",
+                    "children": [
+                      {
+                        "kind": "TypeFunc",
+                        "name": "Function",
+                        "printedName": "(CoreGraphics.CGFloat) -> ()",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "Void",
+                            "printedName": "()"
+                          },
+                          {
+                            "kind": "TypeNominal",
+                            "name": "CGFloat",
+                            "printedName": "CoreGraphics.CGFloat",
+                            "usr": "s:14CoreFoundation7CGFloatV"
+                          }
+                        ]
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:8HopprSDK0A2AdC13onRatioChangey14CoreFoundation7CGFloatVcSgvg",
+                "mangledName": "$s8HopprSDK0A2AdC13onRatioChangey12CoreGraphics7CGFloatVcSgvg",
+                "moduleName": "HopprSDK",
+                "implicit": true,
+                "declAttributes": [
+                  "Final"
+                ],
+                "accessorKind": "get"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Set",
+                "printedName": "Set()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "((CoreGraphics.CGFloat) -> ())?",
+                    "children": [
+                      {
+                        "kind": "TypeFunc",
+                        "name": "Function",
+                        "printedName": "(CoreGraphics.CGFloat) -> ()",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "Void",
+                            "printedName": "()"
+                          },
+                          {
+                            "kind": "TypeNominal",
+                            "name": "CGFloat",
+                            "printedName": "CoreGraphics.CGFloat",
+                            "usr": "s:14CoreFoundation7CGFloatV"
+                          }
+                        ]
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:8HopprSDK0A2AdC13onRatioChangey14CoreFoundation7CGFloatVcSgvs",
+                "mangledName": "$s8HopprSDK0A2AdC13onRatioChangey12CoreGraphics7CGFloatVcSgvs",
+                "moduleName": "HopprSDK",
+                "implicit": true,
+                "declAttributes": [
+                  "Final"
+                ],
+                "accessorKind": "set"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Modify",
+                "printedName": "Modify()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:8HopprSDK0A2AdC13onRatioChangey14CoreFoundation7CGFloatVcSgvM",
+                "mangledName": "$s8HopprSDK0A2AdC13onRatioChangey12CoreGraphics7CGFloatVcSgvM",
+                "moduleName": "HopprSDK",
+                "implicit": true,
+                "declAttributes": [
+                  "Final"
+                ],
+                "accessorKind": "_modify"
+              }
+            ]
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(adUnit:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "HopprAd",
+                "printedName": "HopprSDK.HopprAd",
+                "usr": "c:@M@HopprSDK@objc(cs)HopprAd"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.String?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "hasDefaultArg": true,
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:8HopprSDK0A2AdC6adUnitACSSSg_tcfc",
+            "mangledName": "$s8HopprSDK0A2AdC6adUnitACSSSg_tcfc",
+            "moduleName": "HopprSDK",
+            "declAttributes": [
+              "Custom",
+              "AccessControl"
+            ],
+            "init_kind": "Designated"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(coder:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "HopprSDK.HopprAd?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "HopprAd",
+                    "printedName": "HopprSDK.HopprAd",
+                    "usr": "c:@M@HopprSDK@objc(cs)HopprAd"
+                  }
+                ],
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "NSCoder",
+                "printedName": "Foundation.NSCoder",
+                "usr": "c:objc(cs)NSCoder"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "c:@M@HopprSDK@objc(cs)HopprAd(im)initWithCoder:",
+            "mangledName": "$s8HopprSDK0A2AdC5coderACSgSo7NSCoderC_tcfc",
+            "moduleName": "HopprSDK",
+            "overriding": true,
+            "objc_name": "initWithCoder:",
+            "declAttributes": [
+              "Dynamic",
+              "ObjC",
+              "Custom",
+              "Required",
+              "AccessControl"
+            ],
+            "init_kind": "Designated"
+          },
+          {
+            "kind": "Function",
+            "name": "sendMessage",
+            "printedName": "sendMessage(_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Dictionary",
+                "printedName": "[Swift.String : Any]",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ProtocolComposition",
+                    "printedName": "Any"
+                  }
+                ],
+                "usr": "s:SD"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:8HopprSDK0A2AdC11sendMessageyySDySSypGF",
+            "mangledName": "$s8HopprSDK0A2AdC11sendMessageyySDySSypGF",
+            "moduleName": "HopprSDK",
+            "declAttributes": [
+              "Custom",
+              "Final",
+              "AccessControl",
+              "RawDocComment"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "setHostVisibility",
+            "printedName": "setHostVisibility(screenShown:ratio:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "CGFloat",
+                "printedName": "CoreGraphics.CGFloat",
+                "usr": "s:14CoreFoundation7CGFloatV"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:8HopprSDK0A2AdC17setHostVisibility11screenShown5ratioySb_14CoreFoundation7CGFloatVtF",
+            "mangledName": "$s8HopprSDK0A2AdC17setHostVisibility11screenShown5ratioySb_12CoreGraphics7CGFloatVtF",
+            "moduleName": "HopprSDK",
+            "declAttributes": [
+              "Custom",
+              "Final",
+              "AccessControl",
+              "RawDocComment"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "destroy",
+            "printedName": "destroy()",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:8HopprSDK0A2AdC7destroyyyF",
+            "mangledName": "$s8HopprSDK0A2AdC7destroyyyF",
+            "moduleName": "HopprSDK",
+            "declAttributes": [
+              "Custom",
+              "Final",
+              "AccessControl",
+              "RawDocComment"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Var",
+            "name": "intrinsicContentSize",
+            "printedName": "intrinsicContentSize",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "CGSize",
+                "printedName": "CoreFoundation.CGSize",
+                "usr": "c:@S@CGSize"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "c:@M@HopprSDK@objc(cs)HopprAd(py)intrinsicContentSize",
+            "mangledName": "$s8HopprSDK0A2AdC20intrinsicContentSizeSo6CGSizeVvp",
+            "moduleName": "HopprSDK",
+            "overriding": true,
+            "objc_name": "intrinsicContentSize",
+            "declAttributes": [
+              "Final",
+              "ObjC",
+              "Custom",
+              "Override",
+              "AccessControl"
+            ],
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "CGSize",
+                    "printedName": "CoreFoundation.CGSize",
+                    "usr": "c:@S@CGSize"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "c:@M@HopprSDK@objc(cs)HopprAd(im)intrinsicContentSize",
+                "mangledName": "$s8HopprSDK0A2AdC20intrinsicContentSizeSo6CGSizeVvg",
+                "moduleName": "HopprSDK",
+                "overriding": true,
+                "objc_name": "intrinsicContentSize",
+                "declAttributes": [
+                  "Final",
+                  "ObjC"
+                ],
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Function",
+            "name": "sizeThatFits",
+            "printedName": "sizeThatFits(_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "CGSize",
+                "printedName": "CoreFoundation.CGSize",
+                "usr": "c:@S@CGSize"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "CGSize",
+                "printedName": "CoreFoundation.CGSize",
+                "usr": "c:@S@CGSize"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "c:@M@HopprSDK@objc(cs)HopprAd(im)sizeThatFits:",
+            "mangledName": "$s8HopprSDK0A2AdC12sizeThatFitsySo6CGSizeVAFF",
+            "moduleName": "HopprSDK",
+            "overriding": true,
+            "objc_name": "sizeThatFits:",
+            "declAttributes": [
+              "Final",
+              "ObjC",
+              "Custom",
+              "Override",
+              "AccessControl"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "layoutSubviews",
+            "printedName": "layoutSubviews()",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "c:@M@HopprSDK@objc(cs)HopprAd(im)layoutSubviews",
+            "mangledName": "$s8HopprSDK0A2AdC14layoutSubviewsyyF",
+            "moduleName": "HopprSDK",
+            "overriding": true,
+            "objc_name": "layoutSubviews",
+            "declAttributes": [
+              "Final",
+              "ObjC",
+              "Custom",
+              "Override",
+              "AccessControl"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "didMoveToWindow",
+            "printedName": "didMoveToWindow()",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "c:@M@HopprSDK@objc(cs)HopprAd(im)didMoveToWindow",
+            "mangledName": "$s8HopprSDK0A2AdC15didMoveToWindowyyF",
+            "moduleName": "HopprSDK",
+            "overriding": true,
+            "objc_name": "didMoveToWindow",
+            "declAttributes": [
+              "Final",
+              "ObjC",
+              "Custom",
+              "Override",
+              "AccessControl",
+              "RawDocComment"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(frame:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "HopprAd",
+                "printedName": "HopprSDK.HopprAd",
+                "usr": "c:@M@HopprSDK@objc(cs)HopprAd"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "CGRect",
+                "printedName": "CoreFoundation.CGRect",
+                "usr": "c:@S@CGRect"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "c:@M@HopprSDK@objc(cs)HopprAd(im)initWithFrame:",
+            "mangledName": "$s8HopprSDK0A2AdC5frameACSo6CGRectV_tcfc",
+            "moduleName": "HopprSDK",
+            "overriding": true,
+            "implicit": true,
+            "objc_name": "initWithFrame:",
+            "declAttributes": [
+              "Dynamic",
+              "ObjC",
+              "Custom",
+              "Override"
+            ],
+            "init_kind": "Designated"
+          }
+        ],
+        "declKind": "Class",
+        "usr": "c:@M@HopprSDK@objc(cs)HopprAd",
+        "mangledName": "$s8HopprSDK0A2AdC",
+        "moduleName": "HopprSDK",
+        "declAttributes": [
+          "Final",
+          "AccessControl",
+          "Custom",
+          "RawDocComment",
+          "ObjC"
+        ],
+        "superclassUsr": "c:objc(cs)UIView",
+        "superclassNames": [
+          "UIKit.UIView",
+          "UIKit.UIResponder",
+          "ObjectiveC.NSObject"
+        ],
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Equatable",
+            "printedName": "Equatable",
+            "usr": "s:SQ",
+            "mangledName": "$sSQ"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Hashable",
+            "printedName": "Hashable",
+            "usr": "s:SH",
+            "mangledName": "$sSH"
+          },
+          {
+            "kind": "Conformance",
+            "name": "CVarArg",
+            "printedName": "CVarArg",
+            "usr": "s:s7CVarArgP",
+            "mangledName": "$ss7CVarArgP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "_KeyValueCodingAndObservingPublishing",
+            "printedName": "_KeyValueCodingAndObservingPublishing",
+            "usr": "s:10Foundation37_KeyValueCodingAndObservingPublishingP",
+            "mangledName": "$s10Foundation37_KeyValueCodingAndObservingPublishingP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "_KeyValueCodingAndObserving",
+            "printedName": "_KeyValueCodingAndObserving",
+            "usr": "s:10Foundation27_KeyValueCodingAndObservingP",
+            "mangledName": "$s10Foundation27_KeyValueCodingAndObservingP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "CustomStringConvertible",
+            "printedName": "CustomStringConvertible",
+            "usr": "s:s23CustomStringConvertibleP",
+            "mangledName": "$ss23CustomStringConvertibleP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "CustomDebugStringConvertible",
+            "printedName": "CustomDebugStringConvertible",
+            "usr": "s:s28CustomDebugStringConvertibleP",
+            "mangledName": "$ss28CustomDebugStringConvertibleP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "UITraitChangeObservable",
+            "printedName": "UITraitChangeObservable",
+            "usr": "s:5UIKit23UITraitChangeObservableP",
+            "mangledName": "$s5UIKit23UITraitChangeObservableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "__DefaultCustomPlaygroundQuickLookable",
+            "printedName": "__DefaultCustomPlaygroundQuickLookable",
+            "usr": "s:s38__DefaultCustomPlaygroundQuickLookableP",
+            "mangledName": "$ss38__DefaultCustomPlaygroundQuickLookableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Sendable",
+            "printedName": "Sendable",
+            "usr": "s:s8SendableP",
+            "mangledName": "$ss8SendableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "SendableMetatype",
+            "printedName": "SendableMetatype",
+            "usr": "s:s16SendableMetatypeP",
+            "mangledName": "$ss16SendableMetatypeP"
+          }
+        ]
+      },
+      {
+        "kind": "TypeDecl",
+        "name": "HopprAdView",
+        "printedName": "HopprAdView",
+        "children": [
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(adUnit:onError:onMessage:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "HopprAdView",
+                "printedName": "HopprSDK.HopprAdView",
+                "usr": "s:8HopprSDK0A6AdViewV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              },
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(Swift.String) -> ()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "hasDefaultArg": true
+              },
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "([Swift.String : Any]) -> ()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Dictionary",
+                    "printedName": "[Swift.String : Any]",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "String",
+                        "printedName": "Swift.String",
+                        "usr": "s:SS"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "ProtocolComposition",
+                        "printedName": "Any"
+                      }
+                    ],
+                    "usr": "s:SD"
+                  }
+                ],
+                "hasDefaultArg": true
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:8HopprSDK0A6AdViewV6adUnit7onError0G7MessageACSS_ySScySDySSypGctcfc",
+            "mangledName": "$s8HopprSDK0A6AdViewV6adUnit7onError0G7MessageACSS_ySScySDySSypGctcfc",
+            "moduleName": "HopprSDK",
+            "declAttributes": [
+              "Preconcurrency",
+              "Custom",
+              "AccessControl"
+            ],
+            "init_kind": "Designated"
+          },
+          {
+            "kind": "Var",
+            "name": "body",
+            "printedName": "body",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "OpaqueTypeArchetype",
+                "printedName": "some SwiftUI.View",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "View",
+                    "printedName": "SwiftUI.View",
+                    "usr": "s:7SwiftUI4ViewP"
+                  }
+                ]
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:8HopprSDK0A6AdViewV4bodyQrvp",
+            "mangledName": "$s8HopprSDK0A6AdViewV4bodyQrvp",
+            "moduleName": "HopprSDK",
+            "declAttributes": [
+              "Preconcurrency",
+              "Custom",
+              "AccessControl"
+            ],
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "OpaqueTypeArchetype",
+                    "printedName": "some SwiftUI.View",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "View",
+                        "printedName": "SwiftUI.View",
+                        "usr": "s:7SwiftUI4ViewP"
+                      }
+                    ]
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:8HopprSDK0A6AdViewV4bodyQrvg",
+                "mangledName": "$s8HopprSDK0A6AdViewV4bodyQrvg",
+                "moduleName": "HopprSDK",
+                "accessorKind": "get"
+              }
+            ]
+          }
+        ],
+        "declKind": "Struct",
+        "usr": "s:8HopprSDK0A6AdViewV",
+        "mangledName": "$s8HopprSDK0A6AdViewV",
+        "moduleName": "HopprSDK",
+        "declAttributes": [
+          "Preconcurrency",
+          "Custom",
+          "AccessControl",
+          "RawDocComment"
+        ],
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "View",
+            "printedName": "View",
+            "children": [
+              {
+                "kind": "TypeWitness",
+                "name": "Body",
+                "printedName": "Body",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "OpaqueTypeArchetype",
+                    "printedName": "some SwiftUI.View",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "View",
+                        "printedName": "SwiftUI.View",
+                        "usr": "s:7SwiftUI4ViewP"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "usr": "s:7SwiftUI4ViewP",
+            "mangledName": "$s7SwiftUI4ViewP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Sendable",
+            "printedName": "Sendable",
+            "usr": "s:s8SendableP",
+            "mangledName": "$ss8SendableP"
           }
         ]
       },
@@ -3934,6 +5282,421 @@
         "moduleName": "HopprSDK"
       },
       {
+        "kind": "TypeDecl",
+        "name": "HopprTestAd",
+        "printedName": "HopprTestAd",
+        "children": [
+          {
+            "kind": "Var",
+            "name": "leaderboard",
+            "printedName": "leaderboard",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:8HopprSDK0A6TestAdO11leaderboardSSvpZ",
+            "mangledName": "$s8HopprSDK0A6TestAdO11leaderboardSSvpZ",
+            "moduleName": "HopprSDK",
+            "static": true,
+            "declAttributes": [
+              "HasInitialValue",
+              "HasStorage",
+              "AccessControl",
+              "RawDocComment"
+            ],
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:8HopprSDK0A6TestAdO11leaderboardSSvgZ",
+                "mangledName": "$s8HopprSDK0A6TestAdO11leaderboardSSvgZ",
+                "moduleName": "HopprSDK",
+                "static": true,
+                "implicit": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "superLeaderboard",
+            "printedName": "superLeaderboard",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:8HopprSDK0A6TestAdO16superLeaderboardSSvpZ",
+            "mangledName": "$s8HopprSDK0A6TestAdO16superLeaderboardSSvpZ",
+            "moduleName": "HopprSDK",
+            "static": true,
+            "declAttributes": [
+              "HasInitialValue",
+              "HasStorage",
+              "AccessControl",
+              "RawDocComment"
+            ],
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:8HopprSDK0A6TestAdO16superLeaderboardSSvgZ",
+                "mangledName": "$s8HopprSDK0A6TestAdO16superLeaderboardSSvgZ",
+                "moduleName": "HopprSDK",
+                "static": true,
+                "implicit": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "billboard",
+            "printedName": "billboard",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:8HopprSDK0A6TestAdO9billboardSSvpZ",
+            "mangledName": "$s8HopprSDK0A6TestAdO9billboardSSvpZ",
+            "moduleName": "HopprSDK",
+            "static": true,
+            "declAttributes": [
+              "HasInitialValue",
+              "HasStorage",
+              "AccessControl",
+              "RawDocComment"
+            ],
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:8HopprSDK0A6TestAdO9billboardSSvgZ",
+                "mangledName": "$s8HopprSDK0A6TestAdO9billboardSSvgZ",
+                "moduleName": "HopprSDK",
+                "static": true,
+                "implicit": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "mediumRectangle",
+            "printedName": "mediumRectangle",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:8HopprSDK0A6TestAdO15mediumRectangleSSvpZ",
+            "mangledName": "$s8HopprSDK0A6TestAdO15mediumRectangleSSvpZ",
+            "moduleName": "HopprSDK",
+            "static": true,
+            "declAttributes": [
+              "HasInitialValue",
+              "HasStorage",
+              "AccessControl",
+              "RawDocComment"
+            ],
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:8HopprSDK0A6TestAdO15mediumRectangleSSvgZ",
+                "mangledName": "$s8HopprSDK0A6TestAdO15mediumRectangleSSvgZ",
+                "moduleName": "HopprSDK",
+                "static": true,
+                "implicit": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "halfPage",
+            "printedName": "halfPage",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:8HopprSDK0A6TestAdO8halfPageSSvpZ",
+            "mangledName": "$s8HopprSDK0A6TestAdO8halfPageSSvpZ",
+            "moduleName": "HopprSDK",
+            "static": true,
+            "declAttributes": [
+              "HasInitialValue",
+              "HasStorage",
+              "AccessControl",
+              "RawDocComment"
+            ],
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:8HopprSDK0A6TestAdO8halfPageSSvgZ",
+                "mangledName": "$s8HopprSDK0A6TestAdO8halfPageSSvgZ",
+                "moduleName": "HopprSDK",
+                "static": true,
+                "implicit": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "skyscraper",
+            "printedName": "skyscraper",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:8HopprSDK0A6TestAdO10skyscraperSSvpZ",
+            "mangledName": "$s8HopprSDK0A6TestAdO10skyscraperSSvpZ",
+            "moduleName": "HopprSDK",
+            "static": true,
+            "declAttributes": [
+              "HasInitialValue",
+              "HasStorage",
+              "AccessControl",
+              "RawDocComment"
+            ],
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:8HopprSDK0A6TestAdO10skyscraperSSvgZ",
+                "mangledName": "$s8HopprSDK0A6TestAdO10skyscraperSSvgZ",
+                "moduleName": "HopprSDK",
+                "static": true,
+                "implicit": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "smartphoneBanner",
+            "printedName": "smartphoneBanner",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:8HopprSDK0A6TestAdO16smartphoneBannerSSvpZ",
+            "mangledName": "$s8HopprSDK0A6TestAdO16smartphoneBannerSSvpZ",
+            "moduleName": "HopprSDK",
+            "static": true,
+            "declAttributes": [
+              "HasInitialValue",
+              "HasStorage",
+              "AccessControl",
+              "RawDocComment"
+            ],
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:8HopprSDK0A6TestAdO16smartphoneBannerSSvgZ",
+                "mangledName": "$s8HopprSDK0A6TestAdO16smartphoneBannerSSvgZ",
+                "moduleName": "HopprSDK",
+                "static": true,
+                "implicit": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "masthead",
+            "printedName": "masthead",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:8HopprSDK0A6TestAdO8mastheadSSvpZ",
+            "mangledName": "$s8HopprSDK0A6TestAdO8mastheadSSvpZ",
+            "moduleName": "HopprSDK",
+            "static": true,
+            "declAttributes": [
+              "HasInitialValue",
+              "HasStorage",
+              "AccessControl",
+              "RawDocComment"
+            ],
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:8HopprSDK0A6TestAdO8mastheadSSvgZ",
+                "mangledName": "$s8HopprSDK0A6TestAdO8mastheadSSvgZ",
+                "moduleName": "HopprSDK",
+                "static": true,
+                "implicit": true,
+                "accessorKind": "get"
+              }
+            ]
+          }
+        ],
+        "declKind": "Enum",
+        "usr": "s:8HopprSDK0A6TestAdO",
+        "mangledName": "$s8HopprSDK0A6TestAdO",
+        "moduleName": "HopprSDK",
+        "declAttributes": [
+          "AccessControl",
+          "RawDocComment"
+        ],
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          }
+        ]
+      },
+      {
         "kind": "Import",
         "name": "Foundation",
         "printedName": "Foundation",
@@ -3993,6 +5756,20 @@
         "kind": "Import",
         "name": "AVFoundation",
         "printedName": "AVFoundation",
+        "declKind": "Import",
+        "moduleName": "HopprSDK"
+      },
+      {
+        "kind": "Import",
+        "name": "UIKit",
+        "printedName": "UIKit",
+        "declKind": "Import",
+        "moduleName": "HopprSDK"
+      },
+      {
+        "kind": "Import",
+        "name": "CoreImage",
+        "printedName": "CoreImage",
         "declKind": "Import",
         "moduleName": "HopprSDK"
       },
@@ -4251,6 +6028,209 @@
       "value": "\"SpringServeLoader\""
     },
     {
+      "filePath": "\/Users\/runner\/work\/1\/s\/iOS\/HopprSDK\/Sources\/Advert\/WebSlot\/NativeSlotView.swift",
+      "kind": "BooleanLiteral",
+      "offset": 1529,
+      "length": 5,
+      "value": "false"
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/1\/s\/iOS\/HopprSDK\/Sources\/Advert\/WebSlot\/NativeSlotView.swift",
+      "kind": "StringLiteral",
+      "offset": 4105,
+      "length": 9,
+      "value": "\"refresh\""
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/1\/s\/iOS\/HopprSDK\/Sources\/Advert\/WebSlot\/NativeSlotView.swift",
+      "kind": "StringLiteral",
+      "offset": 4144,
+      "length": 9,
+      "value": "\"HopprAd\""
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/1\/s\/iOS\/HopprSDK\/Sources\/Advert\/WebSlot\/TestAdContent.swift",
+      "kind": "StringLiteral",
+      "offset": 230,
+      "length": 13,
+      "value": "\"Leaderboard\""
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/1\/s\/iOS\/HopprSDK\/Sources\/Advert\/WebSlot\/TestAdContent.swift",
+      "kind": "IntegerLiteral",
+      "offset": 252,
+      "length": 3,
+      "value": "728"
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/1\/s\/iOS\/HopprSDK\/Sources\/Advert\/WebSlot\/TestAdContent.swift",
+      "kind": "IntegerLiteral",
+      "offset": 265,
+      "length": 2,
+      "value": "90"
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/1\/s\/iOS\/HopprSDK\/Sources\/Advert\/WebSlot\/TestAdContent.swift",
+      "kind": "StringLiteral",
+      "offset": 336,
+      "length": 19,
+      "value": "\"Super Leaderboard\""
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/1\/s\/iOS\/HopprSDK\/Sources\/Advert\/WebSlot\/TestAdContent.swift",
+      "kind": "IntegerLiteral",
+      "offset": 364,
+      "length": 3,
+      "value": "970"
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/1\/s\/iOS\/HopprSDK\/Sources\/Advert\/WebSlot\/TestAdContent.swift",
+      "kind": "IntegerLiteral",
+      "offset": 377,
+      "length": 2,
+      "value": "90"
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/1\/s\/iOS\/HopprSDK\/Sources\/Advert\/WebSlot\/TestAdContent.swift",
+      "kind": "StringLiteral",
+      "offset": 441,
+      "length": 11,
+      "value": "\"Billboard\""
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/1\/s\/iOS\/HopprSDK\/Sources\/Advert\/WebSlot\/TestAdContent.swift",
+      "kind": "IntegerLiteral",
+      "offset": 461,
+      "length": 3,
+      "value": "970"
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/1\/s\/iOS\/HopprSDK\/Sources\/Advert\/WebSlot\/TestAdContent.swift",
+      "kind": "IntegerLiteral",
+      "offset": 474,
+      "length": 3,
+      "value": "250"
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/1\/s\/iOS\/HopprSDK\/Sources\/Advert\/WebSlot\/TestAdContent.swift",
+      "kind": "StringLiteral",
+      "offset": 545,
+      "length": 18,
+      "value": "\"Medium Rectangle\""
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/1\/s\/iOS\/HopprSDK\/Sources\/Advert\/WebSlot\/TestAdContent.swift",
+      "kind": "IntegerLiteral",
+      "offset": 572,
+      "length": 3,
+      "value": "300"
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/1\/s\/iOS\/HopprSDK\/Sources\/Advert\/WebSlot\/TestAdContent.swift",
+      "kind": "IntegerLiteral",
+      "offset": 585,
+      "length": 3,
+      "value": "250"
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/1\/s\/iOS\/HopprSDK\/Sources\/Advert\/WebSlot\/TestAdContent.swift",
+      "kind": "StringLiteral",
+      "offset": 649,
+      "length": 11,
+      "value": "\"Half Page\""
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/1\/s\/iOS\/HopprSDK\/Sources\/Advert\/WebSlot\/TestAdContent.swift",
+      "kind": "IntegerLiteral",
+      "offset": 669,
+      "length": 3,
+      "value": "300"
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/1\/s\/iOS\/HopprSDK\/Sources\/Advert\/WebSlot\/TestAdContent.swift",
+      "kind": "IntegerLiteral",
+      "offset": 682,
+      "length": 3,
+      "value": "600"
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/1\/s\/iOS\/HopprSDK\/Sources\/Advert\/WebSlot\/TestAdContent.swift",
+      "kind": "StringLiteral",
+      "offset": 748,
+      "length": 12,
+      "value": "\"Skyscraper\""
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/1\/s\/iOS\/HopprSDK\/Sources\/Advert\/WebSlot\/TestAdContent.swift",
+      "kind": "IntegerLiteral",
+      "offset": 769,
+      "length": 3,
+      "value": "160"
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/1\/s\/iOS\/HopprSDK\/Sources\/Advert\/WebSlot\/TestAdContent.swift",
+      "kind": "IntegerLiteral",
+      "offset": 782,
+      "length": 3,
+      "value": "600"
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/1\/s\/iOS\/HopprSDK\/Sources\/Advert\/WebSlot\/TestAdContent.swift",
+      "kind": "StringLiteral",
+      "offset": 854,
+      "length": 19,
+      "value": "\"Smartphone Banner\""
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/1\/s\/iOS\/HopprSDK\/Sources\/Advert\/WebSlot\/TestAdContent.swift",
+      "kind": "IntegerLiteral",
+      "offset": 882,
+      "length": 3,
+      "value": "320"
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/1\/s\/iOS\/HopprSDK\/Sources\/Advert\/WebSlot\/TestAdContent.swift",
+      "kind": "IntegerLiteral",
+      "offset": 895,
+      "length": 2,
+      "value": "50"
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/1\/s\/iOS\/HopprSDK\/Sources\/Advert\/WebSlot\/TestAdContent.swift",
+      "kind": "StringLiteral",
+      "offset": 958,
+      "length": 10,
+      "value": "\"Masthead\""
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/1\/s\/iOS\/HopprSDK\/Sources\/Advert\/WebSlot\/TestAdContent.swift",
+      "kind": "IntegerLiteral",
+      "offset": 977,
+      "length": 4,
+      "value": "1920"
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/1\/s\/iOS\/HopprSDK\/Sources\/Advert\/WebSlot\/TestAdContent.swift",
+      "kind": "IntegerLiteral",
+      "offset": 991,
+      "length": 3,
+      "value": "480"
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/1\/s\/iOS\/HopprSDK\/Sources\/Advert\/WebSlot\/TestAdContent.swift",
+      "kind": "StringLiteral",
+      "offset": 1312,
+      "length": 13,
+      "value": "\"hoppr-test-\""
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/1\/s\/iOS\/HopprSDK\/Sources\/Advert\/WebSlot\/TestAdContent.swift",
+      "kind": "StringLiteral",
+      "offset": 1359,
+      "length": 22,
+      "value": "\"https:\/\/hopprtv.com\/\""
+    },
+    {
       "filePath": "\/Users\/runner\/work\/1\/s\/iOS\/HopprSDK\/Sources\/Advert\/AdvertController.swift",
       "kind": "StringLiteral",
       "offset": 502,
@@ -4281,14 +6261,14 @@
     {
       "filePath": "\/Users\/runner\/work\/1\/s\/iOS\/HopprSDK\/Sources\/Advert\/AdvertController.swift",
       "kind": "StringLiteral",
-      "offset": 6190,
+      "offset": 6332,
       "length": 19,
       "value": "\"OverlayController\""
     },
     {
       "filePath": "\/Users\/runner\/work\/1\/s\/iOS\/HopprSDK\/Sources\/Advert\/AdvertController.swift",
       "kind": "BooleanLiteral",
-      "offset": 6542,
+      "offset": 6684,
       "length": 5,
       "value": "false"
     },
@@ -4666,35 +6646,35 @@
     {
       "filePath": "\/Users\/runner\/work\/1\/s\/iOS\/HopprSDK\/Sources\/Internal\/ActionLayer.swift",
       "kind": "FloatLiteral",
-      "offset": 9518,
+      "offset": 9636,
       "length": 3,
       "value": "3.5"
     },
     {
       "filePath": "\/Users\/runner\/work\/1\/s\/iOS\/HopprSDK\/Sources\/Internal\/ActionLayer.swift",
       "kind": "IntegerLiteral",
-      "offset": 11126,
+      "offset": 11244,
       "length": 2,
       "value": "12"
     },
     {
       "filePath": "\/Users\/runner\/work\/1\/s\/iOS\/HopprSDK\/Sources\/Internal\/ActionLayer.swift",
       "kind": "IntegerLiteral",
-      "offset": 11136,
+      "offset": 11254,
       "length": 2,
       "value": "20"
     },
     {
       "filePath": "\/Users\/runner\/work\/1\/s\/iOS\/HopprSDK\/Sources\/Internal\/ActionLayer.swift",
       "kind": "IntegerLiteral",
-      "offset": 11148,
+      "offset": 11266,
       "length": 2,
       "value": "12"
     },
     {
       "filePath": "\/Users\/runner\/work\/1\/s\/iOS\/HopprSDK\/Sources\/Internal\/ActionLayer.swift",
       "kind": "IntegerLiteral",
-      "offset": 11159,
+      "offset": 11277,
       "length": 2,
       "value": "20"
     },
@@ -4715,21 +6695,28 @@
     {
       "filePath": "\/Users\/runner\/work\/1\/s\/iOS\/HopprSDK\/Sources\/Internal\/ExternalRequests.swift",
       "kind": "IntegerLiteral",
-      "offset": 310,
+      "offset": 305,
       "length": 1,
       "value": "5"
     },
     {
       "filePath": "\/Users\/runner\/work\/1\/s\/iOS\/HopprSDK\/Sources\/Internal\/ExternalRequests.swift",
+      "kind": "BooleanLiteral",
+      "offset": 813,
+      "length": 5,
+      "value": "false"
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/1\/s\/iOS\/HopprSDK\/Sources\/Internal\/ExternalRequests.swift",
       "kind": "StringLiteral",
-      "offset": 8062,
+      "offset": 12404,
       "length": 18,
       "value": "\"ExternalRequests\""
     },
     {
       "filePath": "\/Users\/runner\/work\/1\/s\/iOS\/HopprSDK\/Sources\/Internal\/ExternalRequests.swift",
       "kind": "BooleanLiteral",
-      "offset": 8250,
+      "offset": 12592,
       "length": 5,
       "value": "false"
     },
@@ -4738,7 +6725,7 @@
       "kind": "StringLiteral",
       "offset": 108,
       "length": 8,
-      "value": "\"2.0.12\""
+      "value": "\"2.0.15\""
     },
     {
       "filePath": "\/Users\/runner\/work\/1\/s\/iOS\/HopprSDK\/Sources\/Internal\/HopprInternal.swift",
@@ -5009,14 +6996,14 @@
     {
       "filePath": "\/Users\/runner\/work\/1\/s\/iOS\/HopprSDK\/Sources\/Network\/HttpClient.swift",
       "kind": "IntegerLiteral",
-      "offset": 3956,
+      "offset": 4138,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/Users\/runner\/work\/1\/s\/iOS\/HopprSDK\/Sources\/Network\/HttpClient.swift",
       "kind": "StringLiteral",
-      "offset": 6143,
+      "offset": 6325,
       "length": 16,
       "value": "\"SessionManager\""
     },
@@ -5096,6 +7083,132 @@
       "offset": 4241,
       "length": 3,
       "value": "[]"
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/1\/s\/iOS\/HopprSDK\/Sources\/Public\/HopprAd.swift",
+      "kind": "StringLiteral",
+      "offset": 1282,
+      "length": 104,
+      "value": "\"adUnit change to \""
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/1\/s\/iOS\/HopprSDK\/Sources\/Public\/HopprAd.swift",
+      "kind": "StringLiteral",
+      "offset": 1312,
+      "length": 5,
+      "value": "\"nil\""
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/1\/s\/iOS\/HopprSDK\/Sources\/Public\/HopprAd.swift",
+      "kind": "StringLiteral",
+      "offset": 1318,
+      "length": 7,
+      "value": "\" ignored: \""
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/1\/s\/iOS\/HopprSDK\/Sources\/Public\/HopprAd.swift",
+      "kind": "StringLiteral",
+      "offset": 1342,
+      "length": 5,
+      "value": "\"nil\""
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/1\/s\/iOS\/HopprSDK\/Sources\/Public\/HopprAd.swift",
+      "kind": "StringLiteral",
+      "offset": 1348,
+      "length": 2,
+      "value": "\" is already loaded, use a new HopprAd\""
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/1\/s\/iOS\/HopprSDK\/Sources\/Public\/HopprAd.swift",
+      "kind": "BooleanLiteral",
+      "offset": 1396,
+      "length": 4,
+      "value": "true"
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/1\/s\/iOS\/HopprSDK\/Sources\/Public\/HopprAd.swift",
+      "kind": "BooleanLiteral",
+      "offset": 2787,
+      "length": 5,
+      "value": "false"
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/1\/s\/iOS\/HopprSDK\/Sources\/Public\/HopprAd.swift",
+      "kind": "BooleanLiteral",
+      "offset": 2820,
+      "length": 5,
+      "value": "false"
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/1\/s\/iOS\/HopprSDK\/Sources\/Public\/HopprAd.swift",
+      "kind": "BooleanLiteral",
+      "offset": 2856,
+      "length": 5,
+      "value": "false"
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/1\/s\/iOS\/HopprSDK\/Sources\/Public\/HopprAd.swift",
+      "kind": "Array",
+      "offset": 2955,
+      "length": 2,
+      "value": "[]"
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/1\/s\/iOS\/HopprSDK\/Sources\/Public\/HopprAd.swift",
+      "kind": "BooleanLiteral",
+      "offset": 2987,
+      "length": 5,
+      "value": "false"
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/1\/s\/iOS\/HopprSDK\/Sources\/Public\/HopprAd.swift",
+      "kind": "BooleanLiteral",
+      "offset": 3027,
+      "length": 4,
+      "value": "true"
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/1\/s\/iOS\/HopprSDK\/Sources\/Public\/HopprAd.swift",
+      "kind": "IntegerLiteral",
+      "offset": 3069,
+      "length": 1,
+      "value": "1"
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/1\/s\/iOS\/HopprSDK\/Sources\/Public\/HopprAd.swift",
+      "kind": "IntegerLiteral",
+      "offset": 3143,
+      "length": 1,
+      "value": "1"
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/1\/s\/iOS\/HopprSDK\/Sources\/Public\/HopprAd.swift",
+      "kind": "IntegerLiteral",
+      "offset": 3186,
+      "length": 1,
+      "value": "0"
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/1\/s\/iOS\/HopprSDK\/Sources\/Public\/HopprAd.swift",
+      "kind": "BooleanLiteral",
+      "offset": 7688,
+      "length": 4,
+      "value": "true"
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/1\/s\/iOS\/HopprSDK\/Sources\/Public\/HopprAd.swift",
+      "kind": "Dictionary",
+      "offset": 8113,
+      "length": 3,
+      "value": "[]"
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/1\/s\/iOS\/HopprSDK\/Sources\/Public\/HopprAd.swift",
+      "kind": "StringLiteral",
+      "offset": 13438,
+      "length": 9,
+      "value": "\"HopprAd\""
     },
     {
       "filePath": "\/Users\/runner\/work\/1\/s\/iOS\/HopprSDK\/Sources\/Public\/HopprResults.swift",
@@ -5187,6 +7300,62 @@
       "offset": 474,
       "length": 3,
       "value": "[]"
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/1\/s\/iOS\/HopprSDK\/Sources\/Public\/HopprTestAd.swift",
+      "kind": "StringLiteral",
+      "offset": 351,
+      "length": 24,
+      "value": "\"hoppr-test-leaderboard\""
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/1\/s\/iOS\/HopprSDK\/Sources\/Public\/HopprTestAd.swift",
+      "kind": "StringLiteral",
+      "offset": 435,
+      "length": 30,
+      "value": "\"hoppr-test-super-leaderboard\""
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/1\/s\/iOS\/HopprSDK\/Sources\/Public\/HopprTestAd.swift",
+      "kind": "StringLiteral",
+      "offset": 519,
+      "length": 22,
+      "value": "\"hoppr-test-billboard\""
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/1\/s\/iOS\/HopprSDK\/Sources\/Public\/HopprTestAd.swift",
+      "kind": "StringLiteral",
+      "offset": 601,
+      "length": 29,
+      "value": "\"hoppr-test-medium-rectangle\""
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/1\/s\/iOS\/HopprSDK\/Sources\/Public\/HopprTestAd.swift",
+      "kind": "StringLiteral",
+      "offset": 683,
+      "length": 22,
+      "value": "\"hoppr-test-half-page\""
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/1\/s\/iOS\/HopprSDK\/Sources\/Public\/HopprTestAd.swift",
+      "kind": "StringLiteral",
+      "offset": 760,
+      "length": 23,
+      "value": "\"hoppr-test-skyscraper\""
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/1\/s\/iOS\/HopprSDK\/Sources\/Public\/HopprTestAd.swift",
+      "kind": "StringLiteral",
+      "offset": 843,
+      "length": 30,
+      "value": "\"hoppr-test-smartphone-banner\""
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/1\/s\/iOS\/HopprSDK\/Sources\/Public\/HopprTestAd.swift",
+      "kind": "StringLiteral",
+      "offset": 1016,
+      "length": 21,
+      "value": "\"hoppr-test-masthead\""
     },
     {
       "filePath": "\/Users\/runner\/work\/1\/s\/iOS\/HopprSDK\/Sources\/Scheduler\/SchedulerManager.swift",
@@ -5483,51 +7652,128 @@
       "value": "\"VideoPlayer\""
     },
     {
+      "filePath": "\/Users\/runner\/work\/1\/s\/iOS\/HopprSDK\/Sources\/Video\/UI\/QrSkip.swift",
+      "kind": "IntegerLiteral",
+      "offset": 459,
+      "length": 1,
+      "value": "3"
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/1\/s\/iOS\/HopprSDK\/Sources\/Video\/UI\/QrSkip.swift",
+      "kind": "IntegerLiteral",
+      "offset": 2527,
+      "length": 2,
+      "value": "15"
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/1\/s\/iOS\/HopprSDK\/Sources\/Video\/UI\/QrSkip.swift",
+      "kind": "StringLiteral",
+      "offset": 2559,
+      "length": 9,
+      "value": "\"VideoQR\""
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/1\/s\/iOS\/HopprSDK\/Sources\/Video\/UI\/QrSkip.swift",
+      "kind": "IntegerLiteral",
+      "offset": 3104,
+      "length": 3,
+      "value": "280"
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/1\/s\/iOS\/HopprSDK\/Sources\/Video\/UI\/QrSkip.swift",
+      "kind": "IntegerLiteral",
+      "offset": 3110,
+      "length": 4,
+      "value": "1920"
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/1\/s\/iOS\/HopprSDK\/Sources\/Video\/UI\/QrSkip.swift",
+      "kind": "IntegerLiteral",
+      "offset": 3153,
+      "length": 3,
+      "value": "280"
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/1\/s\/iOS\/HopprSDK\/Sources\/Video\/UI\/QrSkip.swift",
+      "kind": "IntegerLiteral",
+      "offset": 3159,
+      "length": 4,
+      "value": "1080"
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/1\/s\/iOS\/HopprSDK\/Sources\/Video\/UI\/QrSkip.swift",
+      "kind": "FloatLiteral",
+      "offset": 3252,
+      "length": 3,
+      "value": "0.8"
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/1\/s\/iOS\/HopprSDK\/Sources\/Video\/UI\/QrSkip.swift",
+      "kind": "IntegerLiteral",
+      "offset": 3418,
+      "length": 2,
+      "value": "12"
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/1\/s\/iOS\/HopprSDK\/Sources\/Video\/UI\/QrSkip.swift",
+      "kind": "IntegerLiteral",
+      "offset": 3423,
+      "length": 3,
+      "value": "280"
+    },
+    {
       "filePath": "\/Users\/runner\/work\/1\/s\/iOS\/HopprSDK\/Sources\/Video\/UI\/VideoViewController.swift",
       "kind": "BooleanLiteral",
-      "offset": 955,
+      "offset": 1054,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Users\/runner\/work\/1\/s\/iOS\/HopprSDK\/Sources\/Video\/UI\/VideoViewController.swift",
       "kind": "Array",
-      "offset": 1012,
+      "offset": 1111,
       "length": 2,
       "value": "[]"
     },
     {
       "filePath": "\/Users\/runner\/work\/1\/s\/iOS\/HopprSDK\/Sources\/Video\/UI\/VideoViewController.swift",
       "kind": "BooleanLiteral",
-      "offset": 1043,
+      "offset": 1142,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Users\/runner\/work\/1\/s\/iOS\/HopprSDK\/Sources\/Video\/UI\/VideoViewController.swift",
+      "kind": "BooleanLiteral",
+      "offset": 1297,
+      "length": 4,
+      "value": "true"
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/1\/s\/iOS\/HopprSDK\/Sources\/Video\/UI\/VideoViewController.swift",
       "kind": "Array",
-      "offset": 10469,
+      "offset": 12855,
       "length": 2,
       "value": "[]"
     },
     {
       "filePath": "\/Users\/runner\/work\/1\/s\/iOS\/HopprSDK\/Sources\/Video\/UI\/VideoViewController.swift",
       "kind": "StringLiteral",
-      "offset": 11181,
+      "offset": 13567,
       "length": 15,
       "value": "\"VideoActivity\""
     },
     {
       "filePath": "\/Users\/runner\/work\/1\/s\/iOS\/HopprSDK\/Sources\/Video\/UI\/VideoViewController.swift",
       "kind": "Array",
-      "offset": 11947,
+      "offset": 14333,
       "length": 2,
       "value": "[]"
     },
     {
       "filePath": "\/Users\/runner\/work\/1\/s\/iOS\/HopprSDK\/Sources\/Video\/UI\/VideoViewController.swift",
       "kind": "BooleanLiteral",
-      "offset": 16815,
+      "offset": 19201,
       "length": 5,
       "value": "false"
     },
@@ -5947,28 +8193,28 @@
     {
       "filePath": "\/Users\/runner\/work\/1\/s\/iOS\/HopprSDK\/Sources\/Video\/VideoController.swift",
       "kind": "StringLiteral",
-      "offset": 1609,
+      "offset": 1644,
       "length": 16,
       "value": "\"HopprVideoLoad\""
     },
     {
       "filePath": "\/Users\/runner\/work\/1\/s\/iOS\/HopprSDK\/Sources\/Video\/VideoController.swift",
       "kind": "StringLiteral",
-      "offset": 4858,
+      "offset": 4976,
       "length": 15,
       "value": "\"VideoInstance\""
     },
     {
       "filePath": "\/Users\/runner\/work\/1\/s\/iOS\/HopprSDK\/Sources\/Video\/VideoController.swift",
       "kind": "StringLiteral",
-      "offset": 7393,
+      "offset": 7629,
       "length": 2,
       "value": "\"\""
     },
     {
       "filePath": "\/Users\/runner\/work\/1\/s\/iOS\/HopprSDK\/Sources\/Video\/VideoController.swift",
       "kind": "StringLiteral",
-      "offset": 7903,
+      "offset": 8139,
       "length": 17,
       "value": "\"VideoController\""
     },
@@ -6017,7 +8263,7 @@
     {
       "filePath": "\/Users\/runner\/work\/1\/s\/iOS\/HopprSDK\/Sources\/Video\/VideoNetwork.swift",
       "kind": "StringLiteral",
-      "offset": 4968,
+      "offset": 6051,
       "length": 24,
       "value": "\"VideoNetworkRepository\""
     }

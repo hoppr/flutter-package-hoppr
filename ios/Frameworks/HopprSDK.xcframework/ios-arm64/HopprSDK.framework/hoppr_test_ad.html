@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <!-- HopprAd scales the page to the slot width. __NAME__, __WIDTH__, __HEIGHT__: see TestAdContent. -->
+    <meta name="viewport" content="width=__WIDTH__,minimum-scale=0.1">
+    <title>Hoppr test ad</title>
+    <style>
+        html { -webkit-text-size-adjust: 100%; touch-action: pan-x pan-y; }   /* iOS: no text or finger zoom */
+        html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; }
+        body { cursor: pointer;   /* iOS sends click events only where the cursor is a pointer */
+               font-family: Roboto, Arial, sans-serif; color: #fff; text-align: center;
+               background: linear-gradient(120deg, #5b2be0, #e0407b); }
+        #text { position: absolute; top: 50%; left: 0; right: 0; transform: translateY(-50%); line-height: 1.3; }
+        #name { font-weight: 700; }
+        #size { opacity: .85; }
+        #label { position: absolute; top: 0; left: 0; background: #fff; color: #111; font-weight: 600;
+                 line-height: 1; border-bottom-right-radius: 4px; }
+        #frame { position: absolute; top: 0; left: 0; right: 0; bottom: 0; }
+        body.focused #frame { box-shadow: inset 0 0 0 3px #fff, inset 0 0 0 5px #111; }
+    </style>
+</head>
+<body>
+    <div id="text"><div id="name">__NAME__</div><div id="size">__WIDTH__ &times; __HEIGHT__</div></div>
+    <div id="label">Test ad</div>
+    <div id="frame"></div>
+    <script>
+    (function () {
+        'use strict';
+        // ES5 only: old Android TV WebViews.
+        var font = Math.max(11, Math.min(__HEIGHT__ * 0.26, __WIDTH__ * 0.09, 44));
+        var small = Math.max(9, Math.min(font * 0.6, 16));
+        document.getElementById('name').style.fontSize = font + 'px';
+        document.getElementById('size').style.fontSize = Math.max(10, font * 0.7) + 'px';
+        var label = document.getElementById('label').style;
+        label.fontSize = small + 'px';
+        label.padding = small * 0.35 + 'px ' + small * 0.5 + 'px';
+
+        function post(message) {
+            if (window.Hoppr) window.Hoppr.sendMessage(JSON.stringify(message));
+        }
+        var touched = false;
+        window.addEventListener('hoppr', function (e) {
+            var type = e.detail && e.detail.type;
+            if (type === 'focus' && !touched) document.body.className = 'focused';
+            else if (type === 'blur') document.body.className = '';
+        });
+        function open() { post({ type: 'open', destination: 'hoppr-test://click' }); }
+        document.addEventListener('click', open);   // touch screens
+        document.addEventListener('touchstart', function () {   // no focus frame for a tap
+            touched = true;
+            document.body.className = '';
+        });
+        document.addEventListener('keydown', function (e) {
+            touched = false;
+            if (e.keyCode !== 13 && e.keyCode !== 23) return;
+            e.preventDefault();
+            if (!e.repeat) open();
+        });
+        // Android: a slot resized while the page loads can stay zoomed in, see templates/README.md.
+        function fit() { post({ type: 'zoomBy', value: 0.1 }); }
+        if (window.visualViewport) {
+            setInterval(function () { if (visualViewport.width < __WIDTH__ - 1) fit(); }, 250);
+        } else {
+            fit();
+            window.addEventListener('resize', fit);
+        }
+        post({ type: 'configure', keys: ['dpad_center', 'enter', 'numpad_enter'], focusable: true });
+        post({ type: 'ready' });
+    })();
+    </script>
+</body>
+</html>
